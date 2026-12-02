@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#073b35">
+
+<title>MY POS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --primary:#073b35;
+    --primary2:#0a5148;
+    --accent:#21d39a;
+    --accent2:#18b982;
+    --background:#f4f7f6;
+    --card:#ffffff;
+    --text:#13201e;
+    --muted:#71807c;
+    --border:#e3ebe8;
+    --danger:#e94b4b;
+    --warning:#f0a83b;
+    --shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+    Roboto,Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* APP */
+
+.app{
+    width:100%;
+    max-width:600px;
+    margin:auto;
+    min-height:100vh;
+    background:var(--background);
+    position:relative;
+    padding-bottom:85px;
+}
+
+/* TOP BAR */
+
+.topbar{
+    height:72px;
+    background:var(--primary);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:900;
+    color:var(--primary);
+}
+
+.brand-text h1{
+    font-size:19px;
+    line-height:20px;
+}
+
+.brand-text span{
+    font-size:11px;
+    opacity:.7;
+}
+
+.top-action{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:rgba(255,255,255,.1);
+    border:0;
+    color:white;
+    font-size:20px;
+}
+
+/* CONTENT */
+
+.content{
+    padding:20px 16px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* TITLES */
+
+.page-title{
+    font-size:25px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.page-subtitle{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+/* DASHBOARD */
+
+.welcome{
+    margin-bottom:20px;
+}
+
+.welcome h2{
+    font-size:24px;
+}
+
+.welcome p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:4px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    box-shadow:var(--shadow);
+}
+
+.stat-icon{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    background:#e6f8f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.stat-value{
+    font-size:22px;
+    font-weight:800;
+    margin-top:4px;
+}
+
+/* MAIN ACTION */
+
+.primary-btn{
+    width:100%;
+    border:0;
+    border-radius:16px;
+    padding:16px;
+    background:var(--accent);
+    color:var(--primary);
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(33,211,154,.2);
+}
+
+.primary-btn:active{
+    transform:scale(.98);
+}
+
+.secondary-btn{
+    border:1px solid var(--border);
+    background:white;
+    border-radius:14px;
+    padding:13px 16px;
+    font-weight:700;
+    color:var(--text);
+}
+
+/* SECTION */
+
+.section{
+    margin-top:22px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.section-head h3{
+    font-size:17px;
+}
+
+.section-head button{
+    border:0;
+    background:none;
+    color:var(--primary2);
+    font-weight:700;
+}
+
+/* QUICK ACTIONS */
+
+.quick-actions{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.quick{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:17px;
+    text-align:left;
+}
+
+.quick-icon{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.quick strong{
+    display:block;
+    font-size:14px;
+}
+
+.quick span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* LIST CARD */
+
+.list-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.list-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid var(--border);
+}
+
+.list-item:last-child{
+    border-bottom:0;
+}
+
+.item-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.item-icon{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:#edf5f3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+}
+
+.item-name{
+    font-weight:700;
+    font-size:14px;
+}
+
+.item-small{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.item-price{
+    font-weight:800;
+    font-size:14px;
+}
+
+/* SEARCH */
+
+.search{
+    position:relative;
+    margin-bottom:15px;
+}
+
+.search input{
+    width:100%;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:15px;
+    padding:14px 16px 14px 44px;
+    font-size:14px;
+    outline:none;
+}
+
+.search-icon{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.product{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:14px;
+}
+
+.product-image{
+    height:100px;
+    background:#eef5f3;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    margin-bottom:11px;
+}
+
+.product-name{
+    font-weight:750;
+    font-size:14px;
+}
+
+.product-stock{
+    color:var(--muted);
+    font-size:11px;
+    margin:4px 0;
+}
+
+.product-price{
+    font-weight:850;
+    font-size:16px;
+}
+
+/* POS */
+
+.cart{
+    margin-top:18px;
+}
+
+.cart-total{
+    background:var(--primary);
+    color:white;
+    border-radius:20px;
+    padding:20px;
+    margin-top:15px;
+}
+
+.cart-total-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:13px;
+}
+
+.cart-total-main{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.15);
+}
+
+.cart-total-main strong:last-child{
+    font-size:24px;
+    color:var(--accent);
+}
+
+/* FORM */
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.form-input{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:white;
+    font-size:14px;
+    outline:none;
+}
+
+.form-input:focus{
+    border-color:var(--accent2);
+}
+
+/* SETTINGS */
+
+.setting-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:13px;
+}
+
+.setting-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.setting-row strong{
+    font-size:14px;
+}
+
+.setting-row span{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:600px;
+    height:76px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--border);
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    z-index:100;
+    padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-btn{
+    border:0;
+    background:none;
+    color:#7c8885;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    font-size:10px;
+    font-weight:650;
+}
+
+.nav-btn .nav-icon{
+    font-size:20px;
+}
+
+.nav-btn.active{
+    color:var(--primary2);
+}
+
+.nav-btn.active .nav-icon{
+    transform:translateY(-1px);
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+    z-index:200;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:600px;
+    background:white;
+    border-radius:25px 25px 0 0;
+    padding:22px;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-size:20px;
+}
+
+.close-btn{
+    border:0;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#f0f3f2;
+    font-size:18px;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:35px 20px;
+    color:var(--muted);
+}
+
+.empty-icon{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:601px){
+    body{
+        background:#dfe7e4;
+    }
+
+    .app{
+        box-shadow:0 0 40px rgba(0,0,0,.08);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="logo">
+                M
+            </div>
+
+            <div class="brand-text">
+                <h1>MY POS</h1>
+                <span>Your Business, Your Control</span>
+            </div>
+
+        </div>
+
+        <button class="top-action" onclick="openNotifications()">
+            🔔
+        </button>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <main class="content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+                <h2>Good evening 👋</h2>
+                <p>Here's what's happening with your business.</p>
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        💰
+                    </div>
+
+                    <div class="stat-label">
+                        Today's Sales
+                    </div>
+
+                    <div class="stat-value">
+                        M 0.00
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📈
+                    </div>
+
+                    <div class="stat-label">
+                        Today's Profit
+                    </div>
+
+                    <div class="stat-value">
+                        M 0.00
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🧾
+                    </div>
+
+                    <div class="stat-label">
+                        Transactions
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📦
+                    </div>
+
+                    <div class="stat-label">
+                        Low Stock
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="primary-btn" onclick="showPage('pos')">
+                🛒  NEW SALE
+            </button>
+
+
+            <div class="section">
+
+                <div class="section-head">
+                    <h3>Quick Actions</h3>
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <button class="quick" onclick="showPage('products')">
+
+                        <div class="quick-icon">
+                            📦
+                        </div>
+
+                        <strong>Products</strong>
+
+                        <span>Manage your stock</span>
+
+                    </button>
+
+
+                    <button class="quick" onclick="showPage('sales')">
+
+                        <div class="quick-icon">
+                            🧾
+                        </div>
+
+                        <strong>Sales</strong>
+
+                        <span>View transactions</span>
+
+                    </button>
+
+
+                    <button class="quick" onclick="showPage('reports')">
+
+                        <div class="quick-icon">
+                            📊
+                        </div>
+
+                        <strong>Reports</strong>
+
+                        <span>Track performance</span>
+
+                    </button>
+
+
+                    <button class="quick" onclick="showPage('settings')">
+
+                        <div class="quick-icon">
+                            ⚙️
+                        </div>
+
+                        <strong>Settings</strong>
+
+                        <span>Manage your shop</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <div class="section-head">
+                    <h3>Recent Sales</h3>
+
+                    <button onclick="showPage('sales')">
+                        View All
+                    </button>
+                </div>
+
+
+                <div class="list-card">
+
+                    <div class="empty">
+
+                        <div class="empty-icon">
+                            🧾
+                        </div>
+
+                        <p>No sales yet.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= POS ================= -->
+
+        <section id="pos" class="page">
+
+            <div class="page-title">
+                New Sale
+            </div>
+
+            <div class="page-subtitle">
+                Select products to add them to the cart.
+            </div>
+
+
+            <div class="search">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="search"
+                    placeholder="Search products..."
+                    oninput="searchProducts(this.value)"
+                >
+
+            </div>
+
+
+            <div id="posProducts" class="product-grid">
+
+                <div class="empty" style="grid-column:1/-1">
+
+                    <div class="empty-icon">
+                        📦
+                    </div>
+
+                    <p>No products available.</p>
+
+                    <br>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="showPage('products')">
+                        Add Products
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="cart">
+
+                <div class="section-head">
+                    <h3>Cart</h3>
+
+                    <button onclick="clearCart()">
+                        Clear
+                    </button>
+                </div>
+
+
+                <div id="cartItems" class="list-card">
+
+                    <div class="empty">
+
+                        <div class="empty-icon">
+                            🛒
+                        </div>
+
+                        <p>Your cart is empty.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="cart-total">
+
+                    <div class="cart-total-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">M 0.00</span>
+                    </div>
+
+                    <div class="cart-total-row">
+                        <span>Discount</span>
+                        <span>M 0.00</span>
+                    </div>
+
+                    <div class="cart-total-main">
+
+                        <strong>TOTAL</strong>
+
+                        <strong id="cartTotal">
+                            M 0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+                <button
+                    class="primary-btn"
+                    onclick="checkout()">
+
+                    COMPLETE SALE
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section id="products" class="page">
+
+            <div class="page-title">
+                Products
+            </div>
+
+            <div class="page-subtitle">
+                Manage your products and stock.
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="openAddProduct()">
+
+                + ADD PRODUCT
+
+            </button>
+
+
+            <div class="section">
+
+                <div class="search">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+                    <input
+                        type="search"
+                        placeholder="Search products..."
+                        oninput="filterProductList(this.value)"
+                    >
+
+                </div>
+
+
+                <div id="productList" class="list-card">
+
+                    <div class="empty">
+
+                        <div class="empty-icon">
+                            📦
+                        </div>
+
+                        <p>No products added yet.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SALES ================= -->
+
+        <section id="sales" class="page">
+
+            <div class="page-title">
+                Sales
+            </div>
+
+            <div class="page-subtitle">
+                View your transaction history.
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        💰
+                    </div>
+
+                    <div class="stat-label">
+                        Total Sales
+                    </div>
+
+                    <div class="stat-value">
+                        M 0.00
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🧾
+                    </div>
+
+                    <div class="stat-label">
+                        Transactions
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        🧾
+                    </div>
+
+                    <p>No transactions yet.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reports" class="page">
+
+            <div class="page-title">
+                Reports
+            </div>
+
+            <div class="page-subtitle">
+                Understand how your business is performing.
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📊
+                    </div>
+
+                    <div class="stat-label">
+                        Revenue
+                    </div>
+
+                    <div class="stat-value">
+                        M 0.00
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📈
+                    </div>
+
+                    <div class="stat-label">
+                        Profit
+                    </div>
+
+                    <div class="stat-value">
+                        M 0.00
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        📊
+                    </div>
+
+                    <p>Reports will appear here.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settings" class="page">
+
+            <div class="page-title">
+                Settings
+            </div>
+
+            <div class="page-subtitle">
+                Configure your POS.
+            </div>
+
+
+            <div class="setting-card">
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <strong>🏪 Shop Information</strong>
+
+                        <span>
+                            Name, phone number and address
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="openShopSettings()">
+
+                        Edit
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-card">
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <strong>🔐 Security</strong>
+
+                        <span>
+                            Administrator password
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="openSecurity()">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-card">
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <strong>🧾 Receipt Settings</strong>
+
+                        <span>
+                            Configure receipts
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="openReceiptSettings()">
+
+                        Edit
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-card">
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <strong>💾 Data</strong>
+
+                        <span>
+                            Backup and restore
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="openDataSettings()">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= BOTTOM NAV ================= -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-btn active"
+            data-page="dashboard"
+            onclick="showPage('dashboard')">
+
+            <span class="nav-icon">🏠</span>
+            Home
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-page="pos"
+            onclick="showPage('pos')">
+
+            <span class="nav-icon">🛒</span>
+            Sell
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-page="products"
+            onclick="showPage('products')">
+
+            <span class="nav-icon">📦</span>
+            Products
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-page="sales"
+            onclick="showPage('sales')">
+
+            <span class="nav-icon">🧾</span>
+            Sales
+
+        </button>
+
+
+        <button
+            class="nav-btn"
+            data-page="settings"
+            onclick="showPage('settings')">
+
+            <span class="nav-icon">⚙️</span>
+            Settings
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- ================= ADD PRODUCT MODAL ================= -->
+
+<div id="productModal" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>Add Product</h2>
+
+            <button
+                class="close-btn"
+                onclick="closeModal('productModal')">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Product Name
+            </label>
+
+            <input
+                id="productName"
+                class="form-input"
+                placeholder="e.g. HP Laptop"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Buying Price
+            </label>
+
+            <input
+                id="buyingPrice"
+                class="form-input"
+                type="number"
+                inputmode="decimal"
+                placeholder="0.00"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Selling Price
+            </label>
+
+            <input
+                id="sellingPrice"
+                class="form-input"
+                type="number"
+                inputmode="decimal"
+                placeholder="0.00"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Stock Quantity
+            </label>
+
+            <input
+                id="stockQuantity"
+                class="form-input"
+                type="number"
+                inputmode="numeric"
+                placeholder="0"
+            >
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="saveProduct()">
+
+            SAVE PRODUCT
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   APPLICATION DATA
+========================= */
+
+let products = JSON.parse(
+    localStorage.getItem("myPOS_products") || "[]"
+);
+
+let cart = [];
+
+let sales = JSON.parse(
+    localStorage.getItem("myPOS_sales") || "[]"
+);
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    const selected =
+        document.getElementById(page);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+            if(btn.dataset.page === page){
+                btn.classList.add("active");
+            }
+
+        });
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+
+    if(page === "products"){
+        renderProducts();
+    }
+
+    if(page === "pos"){
+        renderPOSProducts();
+    }
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+function closeModal(id){
+
+    document
+        .getElementById(id)
+        .classList.remove("show");
+}
+
+
+function openAddProduct(){
+
+    document
+        .getElementById("productModal")
+        .classList.add("show");
+
+}
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function saveProduct(){
+
+    const name =
+        document.getElementById("productName").value.trim();
+
+    const buying =
+        Number(document.getElementById("buyingPrice").value);
+
+    const selling =
+        Number(document.getElementById("sellingPrice").value);
+
+    const stock =
+        Number(document.getElementById("stockQuantity").value);
+
+
+    if(!name){
+
+        alert("Please enter the product name.");
+
+        return;
+    }
+
+
+    if(selling <= 0){
+
+        alert("Please enter a valid selling price.");
+
+        return;
+    }
+
+
+    const product = {
+
+        id:Date.now(),
+
+        name:name,
+
+        buyingPrice:buying || 0,
+
+        sellingPrice:selling,
+
+        stock:stock || 0
+
+    };
+
+
+    products.push(product);
+
+
+    localStorage.setItem(
+        "myPOS_products",
+        JSON.stringify(products)
+    );
+
+
+    document.getElementById("productName").value = "";
+    document.getElementById("buyingPrice").value = "";
+    document.getElementById("sellingPrice").value = "";
+    document.getElementById("stockQuantity").value = "";
+
+
+    closeModal("productModal");
+
+    renderProducts();
+
+    renderPOSProducts();
+
+    alert("Product added successfully.");
+}
+
+
+function renderProducts(){
+
+    const container =
+        document.getElementById("productList");
+
+
+    if(products.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📦
+                </div>
+
+                <p>No products added yet.</p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = products.map(product => `
+
+        <div class="list-item">
+
+            <div class="item-left">
+
+                <div class="item-icon">
+                    📦
+                </div>
+
+                <div>
+
+                    <div class="item-name">
+                        ${escapeHTML(product.name)}
+                    </div>
+
+                    <div class="item-small">
+                        Stock: ${product.stock}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="item-price">
+
+                M ${Number(product.sellingPrice).toFixed(2)}
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================
+   POS PRODUCTS
+========================= */
+
+function renderPOSProducts(){
+
+    const container =
+        document.getElementById("posProducts");
+
+
+    if(products.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty"
+                 style="grid-column:1/-1">
+
+                <div class="empty-icon">
+                    📦
+                </div>
+
+                <p>No products available.</p>
+
+                <br>
+
+                <button
+                    class="secondary-btn"
+                    onclick="showPage('products')">
+
+                    Add Products
+
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = products.map(product => `
+
+        <button
+            class="product"
+            style="text-align:left;border:1px solid var(--border)"
+            onclick="addToCart(${product.id})">
+
+            <div class="product-image">
+                📦
+            </div>
+
+            <div class="product-name">
+                ${escapeHTML(product.name)}
+            </div>
+
+            <div class="product-stock">
+                Stock: ${product.stock}
+            </div>
+
+            <div class="product-price">
+                M ${Number(product.sellingPrice).toFixed(2)}
+            </div>
+
+        </button>
+
+    `).join("");
+}
+
+
+/* =========================
+   CART
+========================= */
+
+function addToCart(productId){
+
+    const product =
+        products.find(p => p.id === productId);
+
+
+    if(!product){
+        return;
+    }
+
+
+    if(product.stock <= 0){
+
+        alert("This product is out of stock.");
+
+        return;
+    }
+
+
+    const existing =
+        cart.find(item => item.productId === productId);
+
+
+    if(existing){
+
+        if(existing.quantity >= product.stock){
+
+            alert("You don't have enough stock.");
+
+            return;
+        }
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+
+            productId:product.id,
+
+            quantity:1
+
+        });
+
+    }
+
+
+    renderCart();
+}
+
+
+function renderCart(){
+
+    const container =
+        document.getElementById("cartItems");
+
+
+    if(cart.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    🛒
+                </div>
+
+                <p>Your cart is empty.</p>
+
+            </div>
+
+        `;
+
+        updateCartTotal();
+
+        return;
+    }
+
+
+    container.innerHTML = cart.map(item => {
+
+        const product =
+            products.find(p => p.id === item.productId);
+
+
+        if(!product){
+            return "";
+        }
+
+
+        const subtotal =
+            product.sellingPrice * item.quantity;
+
+
+        return `
+
+            <div class="list-item">
+
+                <div class="item-left">
+
+                    <div class="item-icon">
+                        📦
+                    </div>
+
+                    <div>
+
+                        <div class="item-name">
+                            ${escapeHTML(product.name)}
+                        </div>
+
+                        <div class="item-small">
+                            M ${product.sellingPrice.toFixed(2)}
+                            × ${item.quantity}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="item-price">
+                        M ${subtotal.toFixed(2)}
+                    </div>
+
+                    <div style="margin-top:5px">
+
+                        <button
+                            onclick="changeQuantity(${item.productId},-1)"
+                            style="border:0;background:#eee;border-radius:8px;width:28px;height:28px">
+
+                            −
+
+                        </button>
+
+                        <button
+                            onclick="changeQuantity(${item.productId},1)"
+                            style="border:0;background:#eee;border-radius:8px;width:28px;height:28px">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+
+    updateCartTotal();
+}
+
+
+function changeQuantity(productId, amount){
+
+    const item =
+        cart.find(i => i.productId === productId);
+
+
+    const product =
+        products.find(p => p.id === productId);
+
+
+    if(!item || !product){
+        return;
+    }
+
+
+    item.quantity += amount;
+
+
+    if(item.quantity <= 0){
+
+        cart =
+            cart.filter(i => i.productId !== productId);
+
+    }
+
+
+    if(item.quantity > product.stock){
+
+        item.quantity = product.stock;
+
+    }
+
+
+    renderCart();
+}
+
+
+function clearCart(){
+
+    cart = [];
+
+    renderCart();
+}
+
+
+function updateCartTotal(){
+
+    let total = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(p => p.id === item.productId);
+
+
+        if(product){
+
+            total +=
+                product.sellingPrice *
+                item.quantity;
+
+        }
+
+    });
+
+
+    document.getElementById("cartSubtotal")
+        .textContent =
+        "M " + total.toFixed(2);
+
+
+    document.getElementById("cartTotal")
+        .textContent =
+        "M " + total.toFixed(2);
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function checkout(){
+
+    if(cart.length === 0){
+
+        alert("Your cart is empty.");
+
+        return;
+    }
+
+
+    let total = 0;
+    let profit = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(p => p.id === item.productId);
+
+
+        if(product){
+
+            total +=
+                product.sellingPrice *
+                item.quantity;
+
+
+            profit +=
+                (product.sellingPrice -
+                 product.buyingPrice) *
+                item.quantity;
+
+        }
+
+    });
+
+
+    const sale = {
+
+        id:Date.now(),
+
+        date:new Date().toISOString(),
+
+        total:total,
+
+        profit:profit,
+
+        items:[...cart]
+
+    };
+
+
+    sales.push(sale);
+
+
+    /* Reduce stock */
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(p => p.id === item.productId);
+
+
+        if(product){
+
+            product.stock -= item.quantity;
+
+        }
+
+    });
+
+
+    localStorage.setItem(
+        "myPOS_products",
+        JSON.stringify(products)
+    );
+
+
+    localStorage.setItem(
+        "myPOS_sales",
+        JSON.stringify(sales)
+    );
+
+
+    cart = [];
+
+    renderCart();
+
+    renderProducts();
+
+    renderPOSProducts();
+
+
+    alert(
+        "Sale completed successfully!\n\n" +
+        "Total: M " +
+        total.toFixed(2)
+    );
+
+
+    showPage("dashboard");
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchProducts(value){
+
+    const query =
+        value.toLowerCase().trim();
+
+
+    const filtered =
+        products.filter(product =>
+            product.name
+                .toLowerCase()
+                .includes(query)
+        );
+
+
+    const container =
+        document.getElementById("posProducts");
+
+
+    if(filtered.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty"
+                 style="grid-column:1/-1">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <p>No products found.</p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = filtered.map(product => `
+
+        <button
+            class="product"
+            style="text-align:left;border:1px solid var(--border)"
+            onclick="addToCart(${product.id})">
+
+            <div class="product-image">
+                📦
+            </div>
+
+            <div class="product-name">
+                ${escapeHTML(product.name)}
+            </div>
+
+            <div class="product-stock">
+                Stock: ${product.stock}
+            </div>
+
+            <div class="product-price">
+                M ${Number(product.sellingPrice).toFixed(2)}
+            </div>
+
+        </button>
+
+    `).join("");
+}
+
+
+function filterProductList(value){
+
+    const query =
+        value.toLowerCase().trim();
+
+
+    const filtered =
+        products.filter(product =>
+            product.name
+                .toLowerCase()
+                .includes(query)
+        );
+
+
+    const container =
+        document.getElementById("productList");
+
+
+    if(filtered.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <p>No products found.</p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = filtered.map(product => `
+
+        <div class="list-item">
+
+            <div class="item-left">
+
+                <div class="item-icon">
+                    📦
+                </div>
+
+                <div>
+
+                    <div class="item-name">
+                        ${escapeHTML(product.name)}
+                    </div>
+
+                    <div class="item-small">
+                        Stock: ${product.stock}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="item-price">
+                M ${Number(product.sellingPrice).toFixed(2)}
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =========================
+   SETTINGS PLACEHOLDERS
+========================= */
+
+function openNotifications(){
+
+    alert("Notifications will be available soon.");
+
+}
+
+
+function openShopSettings(){
+
+    alert("Shop settings will be built next.");
+
+}
+
+
+function openSecurity(){
+
+    alert("Security settings will be built next.");
+
+}
+
+
+function openReceiptSettings(){
+
+    alert("Receipt settings will be built soon.");
+
+}
+
+
+function openDataSettings(){
+
+    alert("Backup and restore will be added later.");
+
+}
+
+
+/* =========================
+   SECURITY
+========================= */
+
+function escapeHTML(text){
+
+    return String(text)
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+}
+
+
+/* =========================
+   INITIALIZE
+========================= */
+
+renderProducts();
+
+renderPOSProducts();
+
+renderCart();
+
+</script>
+
+</body>
+</html>
