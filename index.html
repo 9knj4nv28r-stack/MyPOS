@@ -1,12 +1,14 @@
-
-                
-    if(<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#073b35">
+<meta name="theme-color" content="#075e54">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MY POS">
 <title>MY POS</title>
+
 <style>
 *{
     box-sizing:border-box;
@@ -14,1806 +16,4213 @@
     padding:0;
     -webkit-tap-highlight-color:transparent;
 }
+
 :root{
-    --primary:#073b35;
-    --primary2:#0b554b;
+    --primary:#075e54;
+    --primary-dark:#064c44;
     --accent:#20d49b;
     --bg:#f4f7f6;
-    --card:#fff;
-    --text:#14211f;
-    --muted:#71817d;
-    --border:#e1e9e6;
-    --danger:#e84d4d;
-    --warning:#efa83b;
-    --shadow:0 8px 25px rgba(0,0,0,.055);
+    --card:#ffffff;
+    --text:#17211f;
+    --muted:#72817d;
+    --border:#e0e8e5;
+    --danger:#e54848;
+    --warning:#e5a42e;
+    --success:#149968;
+    --blue:#2878d7;
+    --shadow:0 8px 28px rgba(0,0,0,.06);
 }
+
+body.dark{
+    --bg:#101615;
+    --card:#18201e;
+    --text:#f3f7f5;
+    --muted:#9caeaa;
+    --border:#293633;
+    --shadow:0 8px 28px rgba(0,0,0,.22);
+}
+
+html,body{
+    min-height:100%;
+}
+
 body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
-    min-height:100vh;
+    transition:.2s;
 }
-button,input,select{
+
+button,input,select,textarea{
     font:inherit;
 }
+
 button{
     cursor:pointer;
 }
+
+input,select,textarea{
+    color:var(--text);
+}
+
 .app{
     width:100%;
-    max-width:600px;
+    max-width:680px;
     min-height:100vh;
     margin:auto;
-    padding-bottom:90px;
+    padding-bottom:88px;
 }
-/* TOP BAR */
+
+/* TOP */
+
 .topbar{
-    height:74px;
+    height:72px;
     background:var(--primary);
-    color:white;
+    color:#fff;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:0 17px;
+    padding:0 16px;
     position:sticky;
     top:0;
     z-index:50;
+    box-shadow:0 3px 15px rgba(0,0,0,.12);
 }
+
 .brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-.logo{
-    width:44px;
-    height:44px;
-    border-radius:13px;
-    background:var(--accent);
-    color:var(--primary);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:22px;
-    font-weight:900;
-    overflow:hidden;
-}
-.logo img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-.brand h1{
-    font-size:19px;
-}
-.brand p{
-    font-size:11px;
-    opacity:.7;
-    margin-top:2px;
-}
-.top-btn{
-    width:40px;
-    height:40px;
-    border:0;
-    border-radius:12px;
-    background:rgba(255,255,255,.1);
-    color:white;
-    font-size:19px;
-}
-/* CONTENT */
-.content{
-    padding:20px 16px;
-}
-.page{
-    display:none;
-}
-.page.active{
-    display:block;
-}
-.page-title{
-    font-size:25px;
-    font-weight:850;
-}
-.page-subtitle{
-    color:var(--muted);
-    font-size:13px;
-    margin-top:4px;
-    margin-bottom:20px;
-}
-/* DASHBOARD */
-.welcome{
-    margin-bottom:20px;
-}
-.welcome h2{
-    font-size:25px;
-}
-.welcome p{
-    color:var(--muted);
-    font-size:13px;
-    margin-top:5px;
-}
-.stats{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-.stat{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:19px;
-    padding:17px;
-    box-shadow:var(--shadow);
-}
-.stat-icon{
-    width:39px;
-    height:39px;
-    border-radius:12px;
-    background:#e5f8f2;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:18px;
-    margin-bottom:12px;
-}
-.stat-label{
-    color:var(--muted);
-    font-size:12px;
-}
-.stat-value{
-    font-size:22px;
-    font-weight:850;
-    margin-top:4px;
-}
-.primary-btn{
-    width:100%;
-    border:0;
-    border-radius:16px;
-    padding:16px;
-    background:var(--accent);
-    color:var(--primary);
-    font-weight:850;
-    margin-top:18px;
-    box-shadow:0 8px 20px rgba(32,212,155,.18);
-}
-.secondary-btn{
-    border:1px solid var(--border);
-    background:white;
-    color:var(--text);
-    border-radius:12px;
-    padding:10px 14px;
-    font-weight:700;
-}
-.danger-btn{
-    border:0;
-    background:#fff0f0;
-    color:var(--danger);
-    border-radius:11px;
-    padding:9px 12px;
-    font-weight:750;
-}
-.section{
-    margin-top:25px;
-}
-.section-title{
-    font-size:17px;
-    font-weight:800;
-    margin-bottom:12px;
-}
-.quick-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-.quick{
-    border:1px solid var(--border);
-    background:white;
-    border-radius:18px;
-    padding:17px;
-    text-align:left;
-}
-.quick-icon{
-    font-size:25px;
-    margin-bottom:10px;
-}
-.quick strong{
-    display:block;
-    font-size:14px;
-}
-.quick span{
-    display:block;
-    color:var(--muted);
-    font-size:11px;
-    margin-top:3px;
-}
-/* SEARCH */
-.search{
-    position:relative;
-    margin-bottom:14px;
-}
-.search input{
-    width:100%;
-    border:1px solid var(--border);
-    background:white;
-    border-radius:15px;
-    padding:14px 15px 14px 43px;
-    outline:none;
-}
-.search span{
-    position:absolute;
-    left:15px;
-    top:50%;
-    transform:translateY(-50%);
-}
-/* PRODUCTS */
-.product-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-.product-card{
-    border:1px solid var(--border);
-    background:white;
-    border-radius:18px;
-    padding:13px;
-    box-shadow:var(--shadow);
-}
-.product-picture{
-    height:90px;
-    border-radius:13px;
-    background:#edf5f3;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:34px;
-    margin-bottom:10px;
-}
-.product-name{
-    font-weight:800;
-    font-size:14px;
-    line-height:18px;
-}
-.product-category{
-    font-size:10px;
-    color:var(--muted);
-    margin-top:3px;
-}
-.product-price{
-    font-weight:850;
-    font-size:16px;
-    margin-top:7px;
-}
-.stock{
-    font-size:11px;
-    margin-top:4px;
-}
-.stock.low{
-    color:var(--danger);
-    font-weight:750;
-}
-.stock.ok{
-    color:#19865f;
-}
-.product-actions{
-    display:flex;
-    gap:6px;
-    margin-top:11px;
-}
-.small-btn{
-    flex:1;
-    border:0;
-    border-radius:10px;
-    padding:9px 5px;
-    font-size:11px;
-    font-weight:750;
-}
-.edit-btn{
-    background:#edf5ff;
-    color:#1465bd;
-}
-.delete-btn{
-    background:#fff0f0;
-    color:var(--danger);
-}
-/* LIST */
-.list{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-}
-.list-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:15px;
-    border-bottom:1px solid var(--border);
-}
-.list-row:last-child{
-    border-bottom:0;
-}
-.row-left{
     display:flex;
     align-items:center;
     gap:11px;
     min-width:0;
 }
-.row-icon{
-    width:42px;
-    height:42px;
+
+.logo{
+    width:43px;
+    height:43px;
     border-radius:13px;
-    background:#edf5f3;
+    background:var(--accent);
+    color:var(--primary-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:20px;
+    overflow:hidden;
+    flex:none;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.brand-text{
+    min-width:0;
+}
+
+.brand-text h1{
+    font-size:18px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.brand-text p{
+    font-size:10px;
+    opacity:.72;
+    margin-top:2px;
+}
+
+.top-actions{
+    display:flex;
+    gap:7px;
+}
+
+.top-btn{
+    width:39px;
+    height:39px;
+    border:0;
+    border-radius:12px;
+    background:rgba(255,255,255,.11);
+    color:#fff;
+}
+
+/* CONTENT */
+
+.content{
+    padding:19px 15px 25px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-title{
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:-.5px;
+}
+
+.page-subtitle{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+    margin-bottom:18px;
+}
+
+/* BUTTONS */
+
+.primary-btn{
+    width:100%;
+    border:0;
+    border-radius:15px;
+    padding:15px;
+    background:var(--accent);
+    color:#063e35;
+    font-weight:900;
+    box-shadow:0 8px 20px rgba(32,212,155,.16);
+}
+
+.secondary-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:12px;
+    padding:10px 13px;
+    font-weight:750;
+}
+
+.danger-btn{
+    border:0;
+    background:#fff0f0;
+    color:var(--danger);
+    border-radius:12px;
+    padding:10px 13px;
+    font-weight:800;
+}
+
+.blue-btn{
+    border:0;
+    background:#eaf3ff;
+    color:#1465b9;
+    border-radius:12px;
+    padding:10px 13px;
+    font-weight:800;
+}
+
+/* DASHBOARD */
+
+.welcome{
+    margin-bottom:19px;
+}
+
+.welcome h2{
+    font-size:25px;
+    font-weight:900;
+}
+
+.welcome p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:15px;
+    box-shadow:var(--shadow);
+}
+
+.stat-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    background:#e4f7f1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:10px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.stat-value{
+    font-size:21px;
+    font-weight:900;
+    margin-top:3px;
+}
+
+.section{
+    margin-top:24px;
+}
+
+.section-title{
+    font-size:16px;
+    font-weight:850;
+    margin-bottom:11px;
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+}
+
+.quick{
+    text-align:left;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:17px;
+    padding:15px;
+}
+
+.quick-icon{
+    font-size:24px;
+    margin-bottom:9px;
+}
+
+.quick strong{
+    display:block;
+    font-size:13px;
+}
+
+.quick span{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+/* SEARCH */
+
+.search{
+    position:relative;
+    margin-bottom:13px;
+}
+
+.search input{
+    width:100%;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:14px;
+    padding:14px 15px 14px 42px;
+    outline:none;
+}
+
+.search-icon{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+}
+
+.product-card{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:17px;
+    padding:12px;
+    box-shadow:var(--shadow);
+    text-align:left;
+}
+
+.product-image{
+    height:86px;
+    border-radius:12px;
+    background:#edf5f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    margin-bottom:10px;
+    font-size:31px;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.product-name{
+    font-size:13px;
+    font-weight:850;
+    line-height:17px;
+}
+
+.product-category{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.product-price{
+    font-size:16px;
+    font-weight:900;
+    margin-top:6px;
+}
+
+.stock{
+    font-size:10px;
+    margin-top:4px;
+}
+
+.stock-ok{
+    color:var(--success);
+}
+
+.stock-low{
+    color:var(--danger);
+    font-weight:800;
+}
+
+.product-actions{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+}
+
+.small-btn{
+    flex:1;
+    border:0;
+    border-radius:9px;
+    padding:8px 5px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.edit-btn{
+    background:#edf5ff;
+    color:#1766b8;
+}
+
+.delete-btn{
+    background:#fff0f0;
+    color:var(--danger);
+}
+
+/* FORMS */
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-label{
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.input,
+.select,
+.textarea{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:13px;
+    background:var(--card);
+    color:var(--text);
+    outline:none;
+}
+
+.textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus{
+    border-color:var(--accent);
+}
+
+.help{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+/* LIST */
+
+.list{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.list-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    border-bottom:1px solid var(--border);
+}
+
+.list-row:last-child{
+    border-bottom:0;
+}
+
+.row-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+}
+
+.row-icon{
+    width:41px;
+    height:41px;
+    border-radius:12px;
+    background:#edf5f2;
     display:flex;
     align-items:center;
     justify-content:center;
     flex:none;
 }
+
 .row-name{
-    font-weight:750;
-    font-size:14px;
+    font-size:13px;
+    font-weight:800;
 }
+
 .row-small{
     color:var(--muted);
-    font-size:11px;
+    font-size:10px;
     margin-top:3px;
 }
+
 .row-right{
     text-align:right;
     flex:none;
 }
+
 .row-price{
-    font-weight:800;
-    font-size:14px;
+    font-size:13px;
+    font-weight:900;
 }
-/* FORMS */
-.form-group{
-    margin-bottom:15px;
-}
-.form-label{
-    display:block;
-    font-size:12px;
-    font-weight:750;
-    margin-bottom:7px;
-}
-.input,
-.select{
-    width:100%;
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:14px;
-    background:white;
-    outline:none;
-    font-size:14px;
-}
-.input:focus,
-.select:focus{
-    border-color:var(--accent);
-}
-.form-help{
-    color:var(--muted);
-    font-size:10px;
-    margin-top:5px;
-}
-/* SETTINGS */
-.setting{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:17px;
-    margin-bottom:13px;
-    box-shadow:var(--shadow);
-}
-.setting-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-.setting-title{
-    font-size:15px;
-    font-weight:800;
-}
-.setting-description{
-    color:var(--muted);
-    font-size:11px;
-    margin-top:4px;
-}
-.info-box{
-    background:#edf8f5;
-    border:1px solid #d3eee6;
-    border-radius:15px;
-    padding:13px;
-    color:#315d54;
-    font-size:12px;
-    line-height:18px;
-    margin-top:13px;
-}
-/* POS */
+
+/* CART */
+
 .cart{
-    margin-top:20px;
+    margin-top:22px;
 }
+
+.qty-controls{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    margin-top:5px;
+    justify-content:flex-end;
+}
+
+.qty-btn{
+    width:28px;
+    height:28px;
+    border:0;
+    border-radius:8px;
+    background:#edf2f0;
+    color:var(--text);
+    font-weight:900;
+}
+
+.qty-number{
+    min-width:24px;
+    text-align:center;
+    font-size:11px;
+    font-weight:800;
+}
+
 .total-box{
     background:var(--primary);
     color:white;
-    border-radius:20px;
-    padding:19px;
-    margin-top:14px;
+    border-radius:19px;
+    padding:17px;
+    margin-top:13px;
 }
+
 .total-line{
     display:flex;
     justify-content:space-between;
-    font-size:13px;
+    font-size:12px;
     margin-bottom:8px;
 }
+
 .total-final{
-    border-top:1px solid rgba(255,255,255,.15);
+    border-top:1px solid rgba(255,255,255,.16);
     padding-top:12px;
     margin-top:10px;
     display:flex;
     justify-content:space-between;
-    font-weight:850;
+    font-weight:900;
 }
+
 .total-final span:last-child{
     color:var(--accent);
-    font-size:24px;
+    font-size:23px;
 }
-/* MODAL */
+
+/* CHECKOUT */
+
+.checkout-box{
+    margin-top:15px;
+    padding:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.payment-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.payment-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:12px;
+    padding:12px 5px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.payment-btn.selected{
+    border-color:var(--accent);
+    background:#e7f9f3;
+    color:#075e54;
+}
+
+/* REPORT CARDS */
+
+.report-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    box-shadow:var(--shadow);
+    margin-top:12px;
+}
+
+.report-card h3{
+    font-size:14px;
+}
+
+.report-card p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.report-number{
+    font-size:25px;
+    font-weight:900;
+    margin-top:10px;
+}
+
+/* SETTINGS */
+
+.setting{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:16px;
+    margin-bottom:11px;
+    box-shadow:var(--shadow);
+}
+
+.setting-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.setting-title{
+    font-size:14px;
+    font-weight:850;
+}
+
+.setting-description{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.info{
+    background:#eaf8f4;
+    color:#285a50;
+    border:1px solid #d0eee5;
+    border-radius:13px;
+    padding:12px;
+    font-size:11px;
+    line-height:17px;
+    margin-top:11px;
+}
+
+/* MODALS */
+
 .modal{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.48);
+    background:rgba(0,0,0,.55);
     display:none;
     align-items:flex-end;
     justify-content:center;
     z-index:500;
 }
+
 .modal.show{
     display:flex;
 }
+
 .modal-box{
     width:100%;
-    max-width:600px;
-    max-height:92vh;
+    max-width:680px;
+    max-height:93vh;
     overflow-y:auto;
-    background:white;
+    background:var(--card);
     border-radius:25px 25px 0 0;
-    padding:21px;
+    padding:20px;
+    color:var(--text);
 }
+
 .modal-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:20px;
+    margin-bottom:19px;
 }
+
 .modal-head h2{
     font-size:20px;
 }
+
 .close{
-    width:38px;
-    height:38px;
+    width:37px;
+    height:37px;
     border:0;
     border-radius:50%;
-    background:#f0f3f2;
-    font-size:18px;
+    background:#edf0ef;
+    color:#333;
 }
-/* ADMIN LOCK */
-.lock{
-    text-align:center;
-    padding:12px 0;
-}
-.lock-icon{
-    width:70px;
-    height:70px;
-    border-radius:22px;
-    background:#e5f8f2;
-    margin:0 auto 15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:30px;
-}
-.lock h2{
-    font-size:21px;
-}
-.lock p{
-    color:var(--muted);
+
+/* RECEIPT PREVIEW */
+
+.receipt{
+    background:#fff;
+    color:#111;
+    width:100%;
+    max-width:390px;
+    margin:0 auto;
+    padding:18px 13px;
+    font-family:monospace;
     font-size:12px;
-    margin:7px 0 20px;
 }
+
+.receipt-center{
+    text-align:center;
+}
+
+.receipt-title{
+    font-size:18px;
+    font-weight:900;
+}
+
+.receipt-line{
+    border-top:1px dashed #222;
+    margin:9px 0;
+}
+
+.receipt-row{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.receipt-item{
+    margin:5px 0;
+}
+
+.receipt-total{
+    font-size:15px;
+    font-weight:900;
+}
+
 /* EMPTY */
+
 .empty{
-    padding:35px 20px;
+    padding:32px 15px;
     text-align:center;
     color:var(--muted);
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    grid-column:1/-1;
 }
+
 .empty-icon{
-    font-size:40px;
-    margin-bottom:10px;
+    font-size:38px;
+    margin-bottom:8px;
 }
+
 /* BOTTOM NAV */
+
 .bottom-nav{
     position:fixed;
-    bottom:0;
     left:50%;
+    bottom:0;
     transform:translateX(-50%);
     width:100%;
-    max-width:600px;
+    max-width:680px;
     height:76px;
-    background:rgba(255,255,255,.97);
-    backdrop-filter:blur(15px);
-    border-top:1px solid var(--border);
+    background:rgba(255,255,255,.96);
+    border-top:1px solid #dce5e2;
+    backdrop-filter:blur(14px);
     display:grid;
     grid-template-columns:repeat(5,1fr);
     z-index:100;
     padding-bottom:env(safe-area-inset-bottom);
 }
+
+body.dark .bottom-nav{
+    background:rgba(24,32,30,.96);
+    border-top-color:var(--border);
+}
+
 .nav-btn{
     border:0;
     background:none;
-    color:#7c8985;
+    color:#81908c;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:4px;
-    font-size:10px;
-    font-weight:700;
+    gap:3px;
+    font-size:9px;
+    font-weight:800;
 }
+
 .nav-icon{
     font-size:20px;
 }
+
 .nav-btn.active{
-    color:var(--primary2);
+    color:var(--primary);
 }
+
 /* TOAST */
+
 .toast{
     position:fixed;
     left:50%;
-    bottom:95px;
-    transform:translateX(-50%) translateY(20px);
-    background:#14211f;
+    bottom:91px;
+    transform:translateX(-50%) translateY(15px);
+    background:#17211f;
     color:white;
-    padding:12px 17px;
     border-radius:13px;
-    font-size:12px;
+    padding:11px 15px;
+    font-size:11px;
     opacity:0;
     pointer-events:none;
-    transition:.25s;
+    transition:.22s;
     z-index:900;
     max-width:90%;
     text-align:center;
 }
+
 .toast.show{
     opacity:1;
     transform:translateX(-50%) translateY(0);
 }
+
+/* PRINT */
+
+@media print{
+    body{
+        background:#fff!important;
+    }
+
+    body *{
+        visibility:hidden!important;
+    }
+
+    #printArea,
+    #printArea *{
+        visibility:visible!important;
+    }
+
+    #printArea{
+        position:absolute!important;
+        left:0!important;
+        top:0!important;
+        width:100%!important;
+        margin:0!important;
+    }
+
+    .no-print{
+        display:none!important;
+    }
+}
+
+/* DESKTOP */
+
+@media(min-width:700px){
+    body{
+        background:#e9efed;
+    }
+
+    .app{
+        background:var(--bg);
+        box-shadow:0 0 40px rgba(0,0,0,.08);
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header class="topbar">
+
     <div class="brand">
+
         <div class="logo" id="logoBox">M</div>
-        <div>
+
+        <div class="brand-text">
             <h1 id="headerShopName">MY POS</h1>
-            <p id="headerTagline">Your Business, Your Control</p>
+            <p id="headerTagline">Point of Sale System</p>
         </div>
+
     </div>
-    <button class="top-btn" onclick="showToast('No new notifications')">
-        🔔
-    </button>
+
+    <div class="top-actions">
+
+        <button class="top-btn"
+                onclick="toggleDarkMode()"
+                title="Dark mode">
+            ◐
+        </button>
+
+        <button class="top-btn"
+                onclick="showPage('settings')"
+                title="Settings">
+            ⚙
+        </button>
+
+    </div>
+
 </header>
+
+
 <main class="content">
-<!-- ================= HOME ================= -->
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
 <section id="dashboard" class="page active">
+
     <div class="welcome">
-        <h2 id="welcomeText">Good evening 👋</h2>
-        <p>Here's what's happening with your business.</p>
+
+        <h2 id="welcomeText">
+            Welcome 👋
+        </h2>
+
+        <p>
+            Here's what's happening with your business.
+        </p>
+
     </div>
+
+
     <div class="stats">
+
         <div class="stat">
             <div class="stat-icon">💰</div>
             <div class="stat-label">Today's Sales</div>
             <div class="stat-value" id="todaySales">M 0.00</div>
         </div>
+
         <div class="stat">
             <div class="stat-icon">📈</div>
             <div class="stat-label">Today's Profit</div>
             <div class="stat-value" id="todayProfit">M 0.00</div>
         </div>
+
         <div class="stat">
             <div class="stat-icon">🧾</div>
             <div class="stat-label">Transactions</div>
             <div class="stat-value" id="todayTransactions">0</div>
         </div>
+
         <div class="stat">
             <div class="stat-icon">📦</div>
             <div class="stat-label">Low Stock</div>
             <div class="stat-value" id="lowStockCount">0</div>
         </div>
+
     </div>
-    <button class="primary-btn" onclick="showPage('pos')">
-        🛒 &nbsp; NEW SALE
+
+
+    <button class="primary-btn"
+            style="margin-top:17px"
+            onclick="showPage('pos')">
+        🛒 NEW SALE
     </button>
+
+
     <div class="section">
-        <div class="section-title">Quick Actions</div>
+
+        <div class="section-title">
+            Quick Actions
+        </div>
+
         <div class="quick-grid">
-            <button class="quick" onclick="showPage('products')">
+
+            <button class="quick"
+                    onclick="showPage('products')">
                 <div class="quick-icon">📦</div>
                 <strong>Products</strong>
-                <span>Manage your stock</span>
+                <span>Inventory & stock</span>
             </button>
-            <button class="quick" onclick="showPage('sales')">
-                <div class="quick-icon">🧾</div>
-                <strong>Sales</strong>
-                <span>View transactions</span>
+
+            <button class="quick"
+                    onclick="showPage('customers')">
+                <div class="quick-icon">👥</div>
+                <strong>Customers</strong>
+                <span>Manage customers</span>
             </button>
-            <button class="quick" onclick="showPage('reports')">
+
+            <button class="quick"
+                    onclick="showPage('reports')">
                 <div class="quick-icon">📊</div>
                 <strong>Reports</strong>
-                <span>Track performance</span>
+                <span>Business performance</span>
             </button>
-            <button class="quick" onclick="showPage('settings')">
+
+            <button class="quick"
+                    onclick="showPage('settings')">
                 <div class="quick-icon">⚙️</div>
                 <strong>Settings</strong>
-                <span>Configure your shop</span>
+                <span>Configure MY POS</span>
             </button>
+
         </div>
+
     </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            Low Stock
+        </div>
+
+        <div id="dashboardLowStock"></div>
+
+    </div>
+
 </section>
-<!-- ================= POS ================= -->
+
+
+<!-- =====================================================
+     POS
+===================================================== -->
+
 <section id="pos" class="page">
-    <div class="page-title">New Sale</div>
-    <div class="page-subtitle">
-        Select a product to add it to the sale.
+
+    <div class="page-title">
+        New Sale
     </div>
+
+    <div class="page-subtitle">
+        Select products and complete the customer's purchase.
+    </div>
+
+
     <div class="search">
-        <span>🔍</span>
+
+        <span class="search-icon">🔍</span>
+
         <input id="posSearch"
                type="search"
                placeholder="Search products..."
                oninput="renderPOSProducts(this.value)">
+
     </div>
-    <div id="posProducts" class="product-grid"></div>
+
+
+    <div id="posProducts"
+         class="product-grid">
+    </div>
+
+
     <div class="cart">
-        <div class="section-title">Current Sale</div>
-        <div id="cartList" class="list"></div>
+
+        <div class="section-title">
+            Current Sale
+        </div>
+
+        <div id="cartList"
+             class="list">
+        </div>
+
+
+        <div class="checkout-box">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Discount (M)
+                </label>
+
+                <input id="discountInput"
+                       class="input"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       value="0"
+                       oninput="updateTotals()">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Customer
+                </label>
+
+                <select id="saleCustomer"
+                        class="select">
+                    <option value="">
+                        Walk-in Customer
+                    </option>
+                </select>
+
+            </div>
+
+        </div>
+
+
         <div class="total-box">
+
             <div class="total-line">
                 <span>Subtotal</span>
                 <span id="subtotal">M 0.00</span>
             </div>
+
             <div class="total-line">
                 <span>Discount</span>
                 <span id="discountDisplay">M 0.00</span>
             </div>
+
+            <div class="total-line">
+                <span>Tax</span>
+                <span id="taxDisplay">M 0.00</span>
+            </div>
+
             <div class="total-final">
                 <span>TOTAL</span>
                 <span id="grandTotal">M 0.00</span>
             </div>
+
         </div>
+
+
         <button class="primary-btn"
-                onclick="completeSale()">
-            COMPLETE SALE
+                style="margin-top:13px"
+                onclick="openCheckout()">
+            CHECKOUT
         </button>
+
+
         <button class="secondary-btn"
-                style="width:100%;margin-top:10px"
+                style="width:100%;margin-top:9px"
                 onclick="clearCart()">
-            Clear Cart
+            CLEAR CART
         </button>
+
     </div>
+
 </section>
-<!-- ================= PRODUCTS ================= -->
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
 <section id="products" class="page">
-    <div class="page-title">Products</div>
-    <div class="page-subtitle">
-        Manage your products, prices and stock.
+
+    <div class="page-title">
+        Products
     </div>
+
+    <div class="page-subtitle">
+        Add and manage your inventory.
+    </div>
+
+
     <button class="primary-btn"
             onclick="openProductModal()">
         + ADD PRODUCT
     </button>
+
+
     <div class="section">
+
         <div class="search">
-            <span>🔍</span>
+
+            <span class="search-icon">🔍</span>
+
             <input type="search"
                    placeholder="Search products..."
                    oninput="renderProductList(this.value)">
+
         </div>
-        <div id="productList" class="product-grid"></div>
+
+
+        <div id="productList"
+             class="product-grid">
+        </div>
+
     </div>
+
 </section>
-<!-- ================= SALES ================= -->
+
+
+<!-- =====================================================
+     SALES
+===================================================== -->
+
 <section id="sales" class="page">
-    <div class="page-title">Sales</div>
-    <div class="page-subtitle">
-        View your completed transactions.
+
+    <div class="page-title">
+        Sales
     </div>
+
+    <div class="page-subtitle">
+        View, inspect and reprint completed transactions.
+    </div>
+
+
     <div class="stats">
+
         <div class="stat">
             <div class="stat-icon">💰</div>
-            <div class="stat-label">Total Sales</div>
+            <div class="stat-label">All Sales</div>
             <div class="stat-value" id="allSalesTotal">M 0.00</div>
         </div>
+
         <div class="stat">
             <div class="stat-icon">🧾</div>
             <div class="stat-label">Transactions</div>
             <div class="stat-value" id="allSalesCount">0</div>
         </div>
+
     </div>
+
+
     <div class="section">
-        <div id="salesList" class="list"></div>
+
+        <div id="salesList"
+             class="list">
+        </div>
+
     </div>
+
 </section>
-<!-- ================= REPORTS ================= -->
-<section id="reports" class="page">
-    <div class="page-title">Reports</div>
+
+
+<!-- =====================================================
+     CUSTOMERS
+===================================================== -->
+
+<section id="customers" class="page">
+
+    <div class="page-title">
+        Customers
+    </div>
+
     <div class="page-subtitle">
-        Track your business performance.
+        Keep simple customer records.
     </div>
-    <div class="stats">
-        <div class="stat">
-            <div class="stat-icon">💰</div>
-            <div class="stat-label">Revenue</div>
-            <div class="stat-value" id="reportRevenue">M 0.00</div>
+
+
+    <button class="primary-btn"
+            onclick="openCustomerModal()">
+        + ADD CUSTOMER
+    </button>
+
+
+    <div class="section">
+
+        <div class="search">
+
+            <span class="search-icon">🔍</span>
+
+            <input type="search"
+                   placeholder="Search customers..."
+                   oninput="renderCustomers(this.value)">
+
         </div>
-        <div class="stat">
-            <div class="stat-icon">📈</div>
-            <div class="stat-label">Profit</div>
-            <div class="stat-value" id="reportProfit">M 0.00</div>
+
+
+        <div id="customerList"
+             class="list">
         </div>
+
     </div>
-    <div class="info-box">
-        More detailed daily, weekly and monthly reports will be added in the next stages.
-    </div>
+
 </section>
-<!-- ================= SETTINGS ================= -->
+
+
+<!-- =====================================================
+     REPORTS
+===================================================== -->
+
+<section id="reports" class="page">
+
+    <div class="page-title">
+        Reports
+    </div>
+
+    <div class="page-subtitle">
+        Understand how your business is performing.
+    </div>
+
+
+    <div class="report-card">
+
+        <h3>Today</h3>
+
+        <p>
+            Revenue generated today
+        </p>
+
+        <div class="report-number"
+             id="reportToday">
+            M 0.00
+        </div>
+
+    </div>
+
+
+    <div class="report-card">
+
+        <h3>This Month</h3>
+
+        <p>
+            Revenue generated this month
+        </p>
+
+        <div class="report-number"
+             id="reportMonth">
+            M 0.00
+        </div>
+
+    </div>
+
+
+    <div class="report-card">
+
+        <h3>Total Profit</h3>
+
+        <p>
+            Profit from all completed sales
+        </p>
+
+        <div class="report-number"
+             id="reportProfit">
+            M 0.00
+        </div>
+
+    </div>
+
+
+    <div class="report-card">
+
+        <h3>Top Product</h3>
+
+        <p>
+            Product with the most units sold
+        </p>
+
+        <div class="report-number"
+             id="topProduct">
+            —
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SETTINGS
+===================================================== -->
+
 <section id="settings" class="page">
-    <div class="page-title">Settings</div>
+
+    <div class="page-title">
+        Settings
+    </div>
+
     <div class="page-subtitle">
         Configure your MY POS system.
     </div>
+
+
     <div class="setting">
+
         <div class="setting-head">
+
             <div>
-                <div class="setting-title">🏪 Shop Information</div>
-                <div class="setting-description">
-                    Shop name, phone, address and logo
+
+                <div class="setting-title">
+                    🏪 Shop Information
                 </div>
+
+                <div class="setting-description">
+                    Business name, contact details and logo
+                </div>
+
             </div>
+
             <button class="secondary-btn"
-                    onclick="openShopSettings()">
+                    onclick="openShopModal()">
                 Edit
             </button>
+
         </div>
+
     </div>
+
+
     <div class="setting">
+
         <div class="setting-head">
+
             <div>
-                <div class="setting-title">🔐 Security</div>
-                <div class="setting-description">
-                    Protect products and important settings
+
+                <div class="setting-title">
+                    🧾 Receipt
                 </div>
-            </div>
-            <button class="secondary-btn"
-                    onclick="openSecurityModal()">
-                Manage
-            </button>
-        </div>
-    </div>
-    <div class="setting">
-        <div class="setting-head">
-            <div>
-                <div class="setting-title">🧾 Receipt</div>
+
                 <div class="setting-description">
-                    Receipt footer and business details
+                    Receipt size, footer, tax and receipt details
                 </div>
+
             </div>
+
             <button class="secondary-btn"
                     onclick="openReceiptSettings()">
                 Edit
             </button>
+
         </div>
+
     </div>
+
+
     <div class="setting">
+
         <div class="setting-head">
+
             <div>
-                <div class="setting-title">💾 Data</div>
-                <div class="setting-description">
-                    Backup and restore your POS data
+
+                <div class="setting-title">
+                    🖨️ Printer
                 </div>
+
+                <div class="setting-description">
+                    Connect and test a compatible Bluetooth printer
+                </div>
+
             </div>
+
             <button class="secondary-btn"
-                    onclick="openDataSettings()">
+                    onclick="openPrinterModal()">
                 Manage
             </button>
+
         </div>
+
     </div>
+
+
     <div class="setting">
+
+        <div class="setting-head">
+
+            <div>
+
+                <div class="setting-title">
+                    🔐 Admin Security
+                </div>
+
+                <div class="setting-description">
+                    Protect products and important settings
+                </div>
+
+            </div>
+
+            <button class="secondary-btn"
+                    onclick="openSecurityModal()">
+                Manage
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="setting">
+
+        <div class="setting-head">
+
+            <div>
+
+                <div class="setting-title">
+                    💾 Backup & Restore
+                </div>
+
+                <div class="setting-description">
+                    Save or restore your POS database
+                </div>
+
+            </div>
+
+            <button class="secondary-btn"
+                    onclick="openDataModal()">
+                Manage
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="setting">
+
+        <div class="setting-head">
+
+            <div>
+
+                <div class="setting-title">
+                    🌙 Appearance
+                </div>
+
+                <div class="setting-description">
+                    Switch between light and dark mode
+                </div>
+
+            </div>
+
+            <button class="secondary-btn"
+                    onclick="toggleDarkMode()">
+                Toggle
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="setting">
+
         <div class="setting-title">
             About MY POS
         </div>
+
         <div class="setting-description">
-            Version 1.0 • Offline POS
+            Offline Point of Sale System • Version 2.0
         </div>
-        <div class="info-box">
-            Your products, shop settings and sales are stored locally on this device.
-            Cloud backup will be added later.
+
+        <div class="info">
+            MY POS stores your products, customers, settings and sales
+            locally on this device. Always make backups before changing
+            phones or clearing browser data.
         </div>
+
     </div>
+
 </section>
+
 </main>
-<!-- ================= BOTTOM NAV ================= -->
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
 <nav class="bottom-nav">
+
     <button class="nav-btn active"
             data-page="dashboard"
             onclick="showPage('dashboard')">
         <span class="nav-icon">🏠</span>
         Home
     </button>
+
     <button class="nav-btn"
             data-page="pos"
             onclick="showPage('pos')">
         <span class="nav-icon">🛒</span>
         Sell
     </button>
+
     <button class="nav-btn"
             data-page="products"
             onclick="showPage('products')">
         <span class="nav-icon">📦</span>
         Products
     </button>
+
     <button class="nav-btn"
             data-page="sales"
             onclick="showPage('sales')">
         <span class="nav-icon">🧾</span>
         Sales
     </button>
+
     <button class="nav-btn"
             data-page="settings"
             onclick="showPage('settings')">
         <span class="nav-icon">⚙️</span>
         Settings
     </button>
+
 </nav>
+
 </div>
-<!-- ================= PRODUCT MODAL ================= -->
-<div id="productModal" class="modal">
+
+
+<!-- =====================================================
+     PRODUCT MODAL
+===================================================== -->
+
+<div id="productModal"
+     class="modal">
+
 <div class="modal-box">
+
     <div class="modal-head">
-        <h2 id="productModalTitle">Add Product</h2>
+
+        <h2 id="productModalTitle">
+            Add Product
+        </h2>
+
         <button class="close"
                 onclick="closeModal('productModal')">
             ✕
         </button>
+
     </div>
-    <input type="hidden" id="editingProductId">
+
+
+    <input type="hidden"
+           id="editingProductId">
+
+
     <div class="form-group">
+
         <label class="form-label">
             Product Name *
         </label>
+
         <input id="productName"
                class="input"
                placeholder="e.g. HP Laptop">
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Category
         </label>
+
         <select id="productCategory"
                 class="select">
-            <option value="General">General</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Groceries">Groceries</option>
-            <option value="Clothing">Clothing</option>
-            <option value="Food">Food</option>
-            <option value="Stationery">Stationery</option>
-            <option value="Services">Services</option>
-            <option value="Other">Other</option>
+
+            <option>General</option>
+            <option>Electronics</option>
+            <option>Groceries</option>
+            <option>Food</option>
+            <option>Clothing</option>
+            <option>Stationery</option>
+            <option>Services</option>
+            <option>Other</option>
+
         </select>
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Buying Price (M)
         </label>
+
         <input id="buyingPrice"
                class="input"
                type="number"
                inputmode="decimal"
+               min="0"
+               step="0.01"
                placeholder="0.00">
-        <div class="form-help">
-            Used to calculate your profit.
-        </div>
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Selling Price (M) *
         </label>
+
         <input id="sellingPrice"
                class="input"
                type="number"
                inputmode="decimal"
+               min="0"
+               step="0.01"
                placeholder="0.00">
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Stock Quantity *
         </label>
+
         <input id="stockQuantity"
                class="input"
                type="number"
                inputmode="numeric"
+               min="0"
+               step="1"
                placeholder="0">
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
-            Low Stock Alert At
+            Low Stock Alert
         </label>
+
         <input id="lowStockLevel"
                class="input"
                type="number"
                inputmode="numeric"
-               placeholder="5"
+               min="0"
                value="5">
-        <div class="form-help">
-            MY POS will show this product as low stock when its quantity reaches this level.
-        </div>
+
     </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Product Image
+        </label>
+
+        <input id="productImage"
+               class="input"
+               type="file"
+               accept="image/*">
+
+    </div>
+
+
     <button class="primary-btn"
             onclick="saveProduct()">
         SAVE PRODUCT
     </button>
+
 </div>
+
 </div>
-<!-- ================= SHOP SETTINGS MODAL ================= -->
-<div id="shopModal" class="modal">
+
+
+<!-- =====================================================
+     SHOP MODAL
+===================================================== -->
+
+<div id="shopModal"
+     class="modal">
+
 <div class="modal-box">
+
     <div class="modal-head">
-        <h2>Shop Settings</h2>
+
+        <h2>Shop Information</h2>
+
         <button class="close"
                 onclick="closeModal('shopModal')">
             ✕
         </button>
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Shop Name
         </label>
+
         <input id="shopName"
                class="input"
                placeholder="My Shop">
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
-            Phone Number
+            Phone
         </label>
+
         <input id="shopPhone"
                class="input"
                type="tel"
                placeholder="+266 ...">
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
             Address
         </label>
+
         <input id="shopAddress"
                class="input"
                placeholder="Maseru, Lesotho">
+
     </div>
+
+
     <div class="form-group">
+
+        <label class="form-label">
+            Email
+        </label>
+
+        <input id="shopEmail"
+               class="input"
+               type="email"
+               placeholder="shop@example.com">
+
+    </div>
+
+
+    <div class="form-group">
+
         <label class="form-label">
             Logo
         </label>
+
         <input id="shopLogo"
                class="input"
                type="file"
                accept="image/*">
-        <div class="form-help">
-            Optional. Your logo is stored on this device.
-        </div>
+
     </div>
+
+
     <button class="primary-btn"
             onclick="saveShopSettings()">
-        SAVE SHOP SETTINGS
+        SAVE SHOP INFORMATION
     </button>
+
 </div>
+
 </div>
-<!-- ================= SECURITY MODAL ================= -->
-<div id="securityModal" class="modal">
+
+
+<!-- =====================================================
+     RECEIPT SETTINGS
+===================================================== -->
+
+<div id="receiptModal"
+     class="modal">
+
 <div class="modal-box">
+
     <div class="modal-head">
-        <h2>Security</h2>
-        <button class="close"
-                onclick="closeModal('securityModal')">
-            ✕
-        </button>
-    </div>
-    <div class="lock">
-        <div class="lock-icon">
-            🔐
-        </div>
-        <h2>Administrator Security</h2>
-        <p>
-            Products and important settings can be protected with an administrator password.
-        </p>
-    </div>
-    <div class="form-group">
-        <label class="form-label">
-            New Admin Password
-        </label>
-        <input id="newPassword"
-               class="input"
-               type="password"
-               placeholder="Enter password">
-    </div>
-    <div class="form-group">
-        <label class="form-label">
-            Confirm Password
-        </label>
-        <input id="confirmPassword"
-               class="input"
-               type="password"
-               placeholder="Confirm password">
-    </div>
-    <button class="primary-btn"
-            onclick="saveSecurity()">
-        SAVE PASSWORD
-    </button>
-    <button class="secondary-btn"
-            style="width:100%;margin-top:10px"
-            onclick="removeSecurity()">
-        Remove Password
-    </button>
-</div>
-</div>
-<!-- ================= ADMIN LOGIN MODAL ================= -->
-<div id="loginModal" class="modal">
-<div class="modal-box">
-    <div class="lock">
-        <div class="lock-icon">
-            🔐
-        </div>
-        <h2>Admin Authentication</h2>
-        <p>
-            Enter your administrator password to continue.
-        </p>
-    </div>
-    <div class="form-group">
-        <label class="form-label">
-            Administrator Password
-        </label>
-        <input id="loginPassword"
-               class="input"
-               type="password"
-               placeholder="Enter password">
-    </div>
-    <button class="primary-btn"
-            onclick="checkAdminPassword()">
-        UNLOCK
-    </button>
-</div>
-</div>
-<!-- ================= RECEIPT MODAL ================= -->
-<div id="receiptModal" class="modal">
-<div class="modal-box">
-    <div class="modal-head">
+
         <h2>Receipt Settings</h2>
+
         <button class="close"
                 onclick="closeModal('receiptModal')">
             ✕
         </button>
+
     </div>
+
+
     <div class="form-group">
+
         <label class="form-label">
-            Receipt Footer Message
+            Currency
         </label>
-        <input id="receiptFooter"
-               class="input"
-               placeholder="Thank you for your business!">
+
+        <select id="currency"
+                class="select">
+
+            <option value="M">Maloti (M)</option>
+            <option value="R">Rand (R)</option>
+            <option value="$">Dollar ($)</option>
+
+        </select>
+
     </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Tax %
+        </label>
+
+        <input id="taxRate"
+               class="input"
+               type="number"
+               min="0"
+               step="0.01"
+               placeholder="0">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Receipt Size
+        </label>
+
+        <select id="receiptSize"
+                class="select">
+
+            <option value="58">58mm</option>
+            <option value="80">80mm</option>
+
+        </select>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Receipt Footer
+        </label>
+
+        <textarea id="receiptFooter"
+                  class="textarea"
+                  placeholder="Thank you for your business!"></textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Receipt Header Message
+        </label>
+
+        <input id="receiptHeader"
+               class="input"
+               placeholder="Welcome">
+
+    </div>
+
+
     <button class="primary-btn"
             onclick="saveReceiptSettings()">
         SAVE RECEIPT SETTINGS
     </button>
+
 </div>
+
 </div>
-<!-- ================= DATA MODAL ================= -->
-<div id="dataModal" class="modal">
+
+
+<!-- =====================================================
+     CHECKOUT MODAL
+===================================================== -->
+
+<div id="checkoutModal"
+     class="modal">
+
 <div class="modal-box">
+
     <div class="modal-head">
-        <h2>Data Management</h2>
+
+        <h2>Checkout</h2>
+
+        <button class="close"
+                onclick="closeModal('checkoutModal')">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="total-box"
+         style="margin-top:0;margin-bottom:15px">
+
+        <div class="total-line">
+            <span>Amount Due</span>
+            <span id="checkoutTotal">M 0.00</span>
+        </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Payment Method
+        </label>
+
+        <div class="payment-grid">
+
+            <button class="payment-btn selected"
+                    data-method="Cash"
+                    onclick="selectPayment('Cash',this)">
+                💵 Cash
+            </button>
+
+            <button class="payment-btn"
+                    data-method="Card"
+                    onclick="selectPayment('Card',this)">
+                💳 Card
+            </button>
+
+            <button class="payment-btn"
+                    data-method="M-Pesa"
+                    onclick="selectPayment('M-Pesa',this)">
+                📱 M-Pesa
+            </button>
+
+            <button class="payment-btn"
+                    data-method="EcoCash"
+                    onclick="selectPayment('EcoCash',this)">
+                📱 EcoCash
+            </button>
+
+            <button class="payment-btn"
+                    data-method="Other"
+                    onclick="selectPayment('Other',this)">
+                Other
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-group"
+         id="cashReceivedGroup">
+
+        <label class="form-label">
+            Amount Received
+        </label>
+
+        <input id="cashReceived"
+               class="input"
+               type="number"
+               inputmode="decimal"
+               min="0"
+               step="0.01"
+               placeholder="0.00"
+               oninput="calculateChange()">
+
+    </div>
+
+
+    <div class="info"
+         id="changeBox">
+        Change: M 0.00
+    </div>
+
+
+    <button class="primary-btn"
+            style="margin-top:14px"
+            onclick="finishSale()">
+        COMPLETE SALE & PRINT
+    </button>
+
+
+    <button class="secondary-btn"
+            style="width:100%;margin-top:9px"
+            onclick="finishSale(false)">
+        COMPLETE SALE WITHOUT PRINT
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     CUSTOMER MODAL
+===================================================== -->
+
+<div id="customerModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div class="modal-head">
+
+        <h2>Customer</h2>
+
+        <button class="close"
+                onclick="closeModal('customerModal')">
+            ✕
+        </button>
+
+    </div>
+
+
+    <input type="hidden"
+           id="editingCustomerId">
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Name *
+        </label>
+
+        <input id="customerName"
+               class="input"
+               placeholder="Customer name">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Phone
+        </label>
+
+        <input id="customerPhone"
+               class="input"
+               type="tel"
+               placeholder="+266 ...">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Notes
+        </label>
+
+        <textarea id="customerNotes"
+                  class="textarea"
+                  placeholder="Optional notes"></textarea>
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="saveCustomer()">
+        SAVE CUSTOMER
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     SECURITY MODAL
+===================================================== -->
+
+<div id="securityModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div class="modal-head">
+
+        <h2>Admin Security</h2>
+
+        <button class="close"
+                onclick="closeModal('securityModal')">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="info">
+        Use an admin PIN to protect product editing, deletion and important settings.
+    </div>
+
+
+    <div class="form-group"
+         style="margin-top:15px">
+
+        <label class="form-label">
+            New Admin PIN
+        </label>
+
+        <input id="newPin"
+               class="input"
+               type="password"
+               inputmode="numeric"
+               maxlength="8"
+               placeholder="4–8 digits">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label class="form-label">
+            Confirm PIN
+        </label>
+
+        <input id="confirmPin"
+               class="input"
+               type="password"
+               inputmode="numeric"
+               maxlength="8"
+               placeholder="Confirm PIN">
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="savePin()">
+        SAVE PIN
+    </button>
+
+
+    <button class="danger-btn"
+            style="width:100%;margin-top:10px"
+            onclick="removePin()">
+        REMOVE PIN
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN MODAL
+===================================================== -->
+
+<div id="loginModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div style="text-align:center;padding:8px 0 18px">
+
+        <div style="font-size:40px">
+            🔐
+        </div>
+
+        <h2 style="margin-top:8px">
+            Admin Access
+        </h2>
+
+        <p style="font-size:11px;color:var(--muted);margin-top:5px">
+            Enter your PIN to continue.
+        </p>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <input id="loginPin"
+               class="input"
+               type="password"
+               inputmode="numeric"
+               placeholder="Admin PIN"
+               style="text-align:center;letter-spacing:5px">
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="checkPin()">
+        UNLOCK
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     PRINTER MODAL
+===================================================== -->
+
+<div id="printerModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div class="modal-head">
+
+        <h2>Printer</h2>
+
+        <button class="close"
+                onclick="closeModal('printerModal')">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="info">
+        MY POS supports the normal device print system and can also attempt
+        Web Bluetooth for compatible BLE printers. Bluetooth Classic/SPP
+        thermal printers normally require an Android printing service or
+        native Android integration.
+    </div>
+
+
+    <div class="setting"
+         style="margin-top:14px">
+
+        <div class="setting-title">
+            Printer Status
+        </div>
+
+        <div class="setting-description"
+             id="printerStatus">
+            Not connected
+        </div>
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="connectBluetoothPrinter()">
+        🔵 CONNECT BLUETOOTH PRINTER
+    </button>
+
+
+    <button class="secondary-btn"
+            style="width:100%;margin-top:10px"
+            onclick="testBrowserPrint()">
+        🖨️ TEST DEVICE PRINT
+    </button>
+
+
+    <button class="secondary-btn"
+            style="width:100%;margin-top:10px"
+            onclick="printCurrentTestReceipt()">
+        🧾 PRINT TEST RECEIPT
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     DATA MODAL
+===================================================== -->
+
+<div id="dataModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div class="modal-head">
+
+        <h2>Backup & Restore</h2>
+
         <button class="close"
                 onclick="closeModal('dataModal')">
             ✕
         </button>
+
     </div>
-    <div class="info-box">
-        Your current products, sales and settings are stored locally on this device.
-        Use backup before moving your POS to another device.
+
+
+    <div class="info">
+        Back up your products, sales, customers and settings before changing
+        devices or clearing browser data.
     </div>
+
+
     <button class="primary-btn"
+            style="margin-top:15px"
             onclick="backupData()">
-        💾 BACKUP MY DATA
+        💾 BACKUP MY POS
     </button>
+
+
     <button class="secondary-btn"
             style="width:100%;margin-top:10px"
             onclick="document.getElementById('restoreFile').click()">
-        RESTORE DATA
+        📥 RESTORE BACKUP
     </button>
+
+
     <input id="restoreFile"
            type="file"
            accept=".json"
            style="display:none"
            onchange="restoreData(event)">
+
+
     <button class="danger-btn"
             style="width:100%;margin-top:20px"
             onclick="clearAllData()">
         DELETE ALL POS DATA
     </button>
+
 </div>
+
 </div>
-<div id="toast" class="toast"></div>
+
+
+<!-- =====================================================
+     RECEIPT PREVIEW
+===================================================== -->
+
+<div id="receiptModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <div class="modal-head no-print">
+
+        <h2>Receipt</h2>
+
+        <button class="close"
+                onclick="closeModal('receiptModal')">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div id="printArea">
+    </div>
+
+
+    <div class="no-print"
+         style="margin-top:15px">
+
+        <button class="primary-btn"
+                onclick="printReceipt()">
+            🖨️ PRINT RECEIPT
+        </button>
+
+        <button class="secondary-btn"
+                style="width:100%;margin-top:9px"
+                onclick="closeModal('receiptModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<div id="toast"
+     class="toast">
+</div>
+
+
 <script>
-/* =====================================================
-   MY POS DATA
-===================================================== */
+/* =========================================================
+   MY POS DATABASE
+========================================================= */
+
 let products =
     JSON.parse(localStorage.getItem("myPOS_products") || "[]");
+
 let sales =
     JSON.parse(localStorage.getItem("myPOS_sales") || "[]");
+
+let customers =
+    JSON.parse(localStorage.getItem("myPOS_customers") || "[]");
+
 let settings =
     JSON.parse(localStorage.getItem("myPOS_settings") || "{}");
+
 let cart = [];
-/* =====================================================
+
+let selectedPayment = "Cash";
+
+let pendingAdminAction = null;
+
+let bluetoothDevice = null;
+
+let bluetoothCharacteristic = null;
+
+
+/* =========================================================
    DEFAULT SETTINGS
-===================================================== */
-if(!settings.shopName){
-    settings.shopName = "MY POS";
-}
-if(!settings.phone){
-    settings.phone = "";
-}
-if(!settings.address){
-    settings.address = "";
-}
-if(!settings.receiptFooter){
-    settings.receiptFooter = "Thank you for your business!";
-}
-/* =====================================================
-   NAVIGATION
-===================================================== */
-function showPage(page){
-    document
-        .querySelectorAll(".page")
-        .forEach(p => p.classList.remove("active"));
-    const selected =
-        document.getElementById(page);
-    if(selected){
-        selected.classList.add("active");
-    }
-    document
-        .querySelectorAll(".nav-btn")
-        .forEach(btn => {
-            btn.classList.remove("active");
-            if(btn.dataset.page === page){
-                btn.classList.add("active");
-            }
-        });
-    if(page === "products"){
-        renderProductList();
-    }
-    if(page === "pos"){
-        renderPOSProducts();
-        renderCart();
-    }
-    if(page === "sales"){
-        renderSales();
-    }
-    updateDashboard();
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-}
-/* =====================================================
-   MODALS
-===================================================== */
-function openModal(id){
-    document.getElementById(id).classList.add("show");
-}
-function closeModal(id){
-    document.getElementById(id).classList.remove("show");
-}
-/* =====================================================
-   TOAST
-===================================================== */
-function showToast(message){
-    const toast =
-        document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(() => {
-        toast.classList.remove("show");
-    },2500);
-}
-/* =====================================================
-   SHOP SETTINGS
-===================================================== */
-function openShopSettings(){
-    document.getElementById("shopName").value =
-        settings.shopName || "";
-    document.getElementById("shopPhone").value =
-        settings.phone || "";
-    document.getElementById("shopAddress").value =
-        settings.address || "";
-    openModal("shopModal");
-}
-function saveShopSettings(){
-    settings.shopName =
-        document.getElementById("shopName").value.trim()
-        || "MY POS";
-    settings.phone =
-        document.getElementById("shopPhone").value.trim();
-    settings.address =
-        document.getElementById("shopAddress").value.trim();
-    const logoInput =
-        document.getElementById("shopLogo");
-    if(logoInput.files.length > 0){
-        const file =
-            logoInput.files[0];
-        const reader =
-            new FileReader();
-        reader.onload = function(e){
-            settings.logo =
-                e.target.result;
-            finishShopSave();
-        };
-        reader.readAsDataURL(file);
-    }else{
-        finishShopSave();
-    }
-}
-function finishShopSave(){
-    localStorage.setItem(
-        "myPOS_settings",
-        JSON.stringify(settings)
-    );
-    applySettings();
-    closeModal("shopModal");
-    showToast("Shop settings saved.");
-}
-function applySettings(){
-    document.getElementById("headerShopName")
-        .textContent =
-        settings.shopName || "MY POS";
-    const logo =
-        document.getElementById("logoBox");
-    if(settings.logo){
-        logo.innerHTML =
-            `<img src="${settings.logo}" alt="Shop Logo">`;
-    }else{
-        logo.textContent =
-            (settings.shopName || "M")
-            .charAt(0)
-            .toUpperCase();
-    }
-}
-/* =====================================================
-   PRODUCT MODAL
-===================================================== */
-function openProductModal(productId = null){
-    document.getElementById("editingProductId").value =
-        productId || "";
-    if(productId){
-        const product =
-            products.find(p => p.id === productId);
-        if(!product) return;
-        document.getElementById("productModalTitle")
-            .textContent = "Edit Product";
-        document.getElementById("productName").value =
-            product.name;
-        document.getElementById("productCategory").value =
-            product.category || "General";
-        document.getElementById("buyingPrice").value =
-            product.buyingPrice;
-        document.getElementById("sellingPrice").value =
-            product.sellingPrice;
-        document.getElementById("stockQuantity").value =
-            product.stock;
-        document.getElementById("lowStockLevel").value =
-            product.lowStock || 5;
-    }else{
-        document.getElementById("productModalTitle")
-            .textContent = "Add Product";
-        document.getElementById("productName").value = "";
-        document.getElementById("productCategory").value =
-            "General";
-        document.getElementById("buyingPrice").value = "";
-        document.getElementById("sellingPrice").value = "";
-        document.getElementById("stockQuantity").value = "";
-        document.getElementById("lowStockLevel").value = "5";
-    }
-    openModal("productModal");
-}
-/* =====================================================
-   PRODUCT SECURITY
-===================================================== */
-function saveProduct(){
-    const name =
-        document.getElementById("productName")
-        .value.trim();
-    const category =
-        document.getElementById("productCategory")
-        .value;
-    const buying =
-        Number(
-            document.getElementById("buyingPrice").value
-        ) || 0;
-    const selling =
-        Number(
-            document.getElementById("sellingPrice").value
-        );
-    const stock =
-        Number(
-            document.getElementById("stockQuantity").value
-        ) || 0;
-    const lowStock =
-        Number(
-            document.getElementById("lowStockLevel").value
-        ) || 5;
-    const editingId =
-        Number(
-            document.getElementById("editingProductId").value
-        );
-    if(!name){
-        alert("Please enter a product name.");
-        return;
-    }
-    if(selling <= 0){
-        alert("Please enter a valid selling price.");
-        return;
-    }
-    if(stock < 0){
-        alert("Stock cannot be negative.");
-        return;
-    }
-    if(editingId){
-        const product =
-            products.find(p => p.id === editingId);
-        if(product){
-            product.name = name;
-            product.category = category;
-            product.buyingPrice = buying;
-            product.sellingPrice = selling;
-            product.stock = stock;
-            product.lowStock = lowStock;
-        }
-        showToast("Product updated.");
-    }else{
-        products.push({
-            id:Date.now(),
-            name:name,
-            category:category,
-            buyingPrice:buying,
-            sellingPrice:selling,
-            stock:stock,
-            lowStock:lowStock
-        });
-        showToast("Product added.");
-    }
-    saveProducts();
-    closeModal("productModal");
-    renderProductList();
-    renderPOSProducts();
-    updateDashboard();
-}
+========================================================= */
+
+settings.shopName =
+    settings.shopName || "MY POS";
+
+settings.phone =
+    settings.phone || "";
+
+settings.address =
+    settings.address || "";
+
+settings.email =
+    settings.email || "";
+
+settings.currency =
+    settings.currency || "M";
+
+settings.taxRate =
+    Number(settings.taxRate || 0);
+
+settings.receiptSize =
+    settings.receiptSize || "58";
+
+settings.receiptFooter =
+    settings.receiptFooter ||
+    "Thank you for your business!";
+
+settings.receiptHeader =
+    settings.receiptHeader ||
+    "Welcome";
+
+settings.darkMode =
+    !!settings.darkMode;
+
+
+/* =========================================================
+   DATABASE SAVE FUNCTIONS
+========================================================= */
+
 function saveProducts(){
     localStorage.setItem(
         "myPOS_products",
         JSON.stringify(products)
     );
 }
-/* =====================================================
-   PRODUCT LIST
-===================================================== */
-function renderProductList(search = ""){
-    const container =
-        document.getElementById("productList");
-    const query =
-        search.toLowerCase().trim();
-    const filtered =
-        products.filter(product =>
-            product.name.toLowerCase().includes(query) ||
-            (product.category || "")
-                .toLowerCase()
-                .includes(query)
+
+function saveSales(){
+    localStorage.setItem(
+        "myPOS_sales",
+        JSON.stringify(sales)
+    );
+}
+
+function saveCustomers(){
+    localStorage.setItem(
+        "myPOS_customers",
+        JSON.stringify(customers)
+    );
+}
+
+function saveSettings(){
+    localStorage.setItem(
+        "myPOS_settings",
+        JSON.stringify(settings)
+    );
+}
+
+
+/* =========================================================
+   MONEY
+========================================================= */
+
+function money(value){
+    return (
+        settings.currency +
+        " " +
+        Number(value || 0).toFixed(2)
+    );
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showPage(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    const selected =
+        document.getElementById(page);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+            if(btn.dataset.page === page){
+                btn.classList.add("active");
+            }
+
+        });
+
+
+    if(page === "pos"){
+        renderPOSProducts();
+        renderCart();
+        populateCustomerSelect();
+    }
+
+    if(page === "products"){
+        renderProductList();
+    }
+
+    if(page === "sales"){
+        renderSales();
+    }
+
+    if(page === "customers"){
+        renderCustomers();
+    }
+
+    if(page === "reports"){
+        renderReports();
+    }
+
+
+    updateDashboard();
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function openModal(id){
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+    document.getElementById(id).classList.remove("show");
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer =
+        setTimeout(() => {
+            toast.classList.remove("show");
+        },2500);
+}
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+
+/* =========================================================
+   SETTINGS DISPLAY
+========================================================= */
+
+function applySettings(){
+
+    document.getElementById("headerShopName")
+        .textContent =
+        settings.shopName;
+
+
+    const logo =
+        document.getElementById("logoBox");
+
+
+    if(settings.logo){
+
+        logo.innerHTML =
+            `<img src="${settings.logo}" alt="Logo">`;
+
+    }else{
+
+        logo.textContent =
+            settings.shopName
+                .charAt(0)
+                .toUpperCase();
+
+    }
+
+
+    document.body.classList.toggle(
+        "dark",
+        settings.darkMode
+    );
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+function toggleDarkMode(){
+
+    settings.darkMode =
+        !settings.darkMode;
+
+    saveSettings();
+
+    applySettings();
+}
+
+
+/* =========================================================
+   SHOP SETTINGS
+========================================================= */
+
+function openShopModal(){
+
+    document.getElementById("shopName").value =
+        settings.shopName;
+
+    document.getElementById("shopPhone").value =
+        settings.phone;
+
+    document.getElementById("shopAddress").value =
+        settings.address;
+
+    document.getElementById("shopEmail").value =
+        settings.email;
+
+    openModal("shopModal");
+}
+
+
+function saveShopSettings(){
+
+    settings.shopName =
+        document.getElementById("shopName")
+            .value.trim() || "MY POS";
+
+    settings.phone =
+        document.getElementById("shopPhone")
+            .value.trim();
+
+    settings.address =
+        document.getElementById("shopAddress")
+            .value.trim();
+
+    settings.email =
+        document.getElementById("shopEmail")
+            .value.trim();
+
+
+    const file =
+        document.getElementById("shopLogo").files[0];
+
+
+    if(file){
+
+        const reader =
+            new FileReader();
+
+        reader.onload =
+            function(event){
+
+                settings.logo =
+                    event.target.result;
+
+                saveSettings();
+
+                applySettings();
+
+                closeModal("shopModal");
+
+                showToast(
+                    "Shop information saved."
+                );
+            };
+
+        reader.readAsDataURL(file);
+
+    }else{
+
+        saveSettings();
+
+        applySettings();
+
+        closeModal("shopModal");
+
+        showToast(
+            "Shop information saved."
         );
-    if(filtered.length === 0){
-        container.innerHTML = `
-            <div class="empty"
-                 style="grid-column:1/-1">
-                <div class="empty-icon">📦</div>
-                <p>
-                    ${products.length === 0
-                    ? "No products added yet."
-                    : "No products found."}
-                </p>
-            </div>
-        `;
+    }
+}
+
+
+/* =========================================================
+   PRODUCT MODAL
+========================================================= */
+
+function openProductModal(id = null){
+
+    document.getElementById(
+        "editingProductId"
+    ).value = id || "";
+
+
+    if(id){
+
+        const product =
+            products.find(
+                p => p.id === id
+            );
+
+        if(!product) return;
+
+
+        document.getElementById(
+            "productModalTitle"
+        ).textContent =
+            "Edit Product";
+
+
+        document.getElementById(
+            "productName"
+        ).value =
+            product.name;
+
+
+        document.getElementById(
+            "productCategory"
+        ).value =
+            product.category;
+
+
+        document.getElementById(
+            "buyingPrice"
+        ).value =
+            product.buyingPrice;
+
+
+        document.getElementById(
+            "sellingPrice"
+        ).value =
+            product.sellingPrice;
+
+
+        document.getElementById(
+            "stockQuantity"
+        ).value =
+            product.stock;
+
+
+        document.getElementById(
+            "lowStockLevel"
+        ).value =
+            product.lowStock || 5;
+
+    }else{
+
+        document.getElementById(
+            "productModalTitle"
+        ).textContent =
+            "Add Product";
+
+
+        document.getElementById(
+            "productName"
+        ).value = "";
+
+
+        document.getElementById(
+            "productCategory"
+        ).value =
+            "General";
+
+
+        document.getElementById(
+            "buyingPrice"
+        ).value = "";
+
+
+        document.getElementById(
+            "sellingPrice"
+        ).value = "";
+
+
+        document.getElementById(
+            "stockQuantity"
+        ).value = "";
+
+
+        document.getElementById(
+            "lowStockLevel"
+        ).value = 5;
+
+    }
+
+
+    document.getElementById(
+        "productImage"
+    ).value = "";
+
+
+    openModal("productModal");
+}
+
+
+/* =========================================================
+   PRODUCT SAVE
+========================================================= */
+
+function saveProduct(){
+
+    const name =
+        document.getElementById(
+            "productName"
+        ).value.trim();
+
+    const category =
+        document.getElementById(
+            "productCategory"
+        ).value;
+
+    const buying =
+        Number(
+            document.getElementById(
+                "buyingPrice"
+            ).value
+        ) || 0;
+
+    const selling =
+        Number(
+            document.getElementById(
+                "sellingPrice"
+            ).value
+        );
+
+    const stock =
+        Number(
+            document.getElementById(
+                "stockQuantity"
+            ).value
+        ) || 0;
+
+    const lowStock =
+        Number(
+            document.getElementById(
+                "lowStockLevel"
+            ).value
+        ) || 5;
+
+    const editingId =
+        Number(
+            document.getElementById(
+                "editingProductId"
+            ).value
+        );
+
+
+    if(!name){
+        showToast("Enter a product name.");
         return;
     }
-    container.innerHTML =
-        filtered.map(product => {
-            const low =
-                product.stock <=
-                (product.lowStock || 5);
-            return `
-            <div class="product-card">
-                <div class="product-picture">
-                    📦
-                </div>
-                <div class="product-name">
-                    ${escapeHTML(product.name)}
-                </div>
-                <div class="product-category">
-                    ${escapeHTML(product.category || "General")}
-                </div>
-                <div class="product-price">
-                    M ${Number(product.sellingPrice).toFixed(2)}
-                </div>
-                <div class="stock ${low ? "low" : "ok"}">
-                    ${low ? "⚠️ Low stock" : "✓ In stock"}
-                    • ${product.stock} units
-                </div>
-                <div class="product-actions">
-                    <button
-                        class="small-btn edit-btn"
-                        onclick="requestEdit(${product.id})">
-                        Edit
-                    </button>
-                    <button
-                        class="small-btn delete-btn"
-                        onclick="requestDelete(${product.id})">
-                        Delete
-                    </button>
-                </div>
-            </div>
-            `;
-        }).join("");
-}
-/* =====================================================
-   EDIT / DELETE SECURITY
-===================================================== */
-function requestEdit(id){
-    if(hasAdminPassword()){
-        openAdminLogin(() => {
-            openProductModal(id);
-        });
+
+
+    if(!Number.isFinite(selling) || selling <= 0){
+        showToast("Enter a valid selling price.");
+        return;
+    }
+
+
+    if(stock < 0){
+        showToast("Stock cannot be negative.");
+        return;
+    }
+
+
+    const file =
+        document.getElementById(
+            "productImage"
+        ).files[0];
+
+
+    const finish = (imageData) => {
+
+        if(editingId){
+
+            const product =
+                products.find(
+                    p => p.id === editingId
+                );
+
+            if(!product) return;
+
+
+            product.name = name;
+            product.category = category;
+            product.buyingPrice = buying;
+            product.sellingPrice = selling;
+            product.stock = stock;
+            product.lowStock = lowStock;
+
+
+            if(imageData){
+                product.image = imageData;
+            }
+
+
+            showToast(
+                "Product updated."
+            );
+
+        }else{
+
+            products.push({
+
+                id:Date.now(),
+
+                name:name,
+
+                category:category,
+
+                buyingPrice:buying,
+
+                sellingPrice:selling,
+
+                stock:stock,
+
+                lowStock:lowStock,
+
+                image:imageData || ""
+
+            });
+
+
+            showToast(
+                "Product added."
+            );
+        }
+
+
+        saveProducts();
+
+        closeModal("productModal");
+
+        renderProductList();
+
+        renderPOSProducts();
+
+        updateDashboard();
+    };
+
+
+    if(file){
+
+        const reader =
+            new FileReader();
+
+        reader.onload =
+            e => finish(e.target.result);
+
+        reader.readAsDataURL(file);
+
     }else{
-        openProductModal(id);
+
+        finish(null);
+
     }
 }
-function requestDelete(id){
-    const product =
-        products.find(p => p.id === id);
-    if(!product) return;
+
+
+/* =========================================================
+   PRODUCT LIST
+========================================================= */
+
+function renderProductList(search = ""){
+
+    const container =
+        document.getElementById(
+            "productList"
+        );
+
+
+    const q =
+        search.toLowerCase().trim();
+
+
+    const filtered =
+        products.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q)
+        );
+
+
+    if(filtered.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📦
+                </div>
+
+                <div>
+                    ${
+                        products.length
+                        ? "No products found."
+                        : "No products added yet."
+                    }
+                </div>
+
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        filtered.map(p => {
+
+            const low =
+                p.stock <=
+                (p.lowStock || 5);
+
+
+            return `
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    ${
+                        p.image
+                        ? `<img src="${p.image}" alt="">`
+                        : "📦"
+                    }
+
+                </div>
+
+                <div class="product-name">
+                    ${escapeHTML(p.name)}
+                </div>
+
+                <div class="product-category">
+                    ${escapeHTML(p.category)}
+                </div>
+
+                <div class="product-price">
+                    ${money(p.sellingPrice)}
+                </div>
+
+                <div class="stock ${
+                    low
+                    ? "stock-low"
+                    : "stock-ok"
+                }">
+
+                    ${
+                        low
+                        ? "⚠ Low stock"
+                        : "✓ In stock"
+                    }
+
+                    • ${p.stock}
+
+                </div>
+
+                <div class="product-actions">
+
+                    <button class="small-btn edit-btn"
+                            onclick="requestEditProduct(${p.id})">
+                        EDIT
+                    </button>
+
+                    <button class="small-btn delete-btn"
+                            onclick="requestDeleteProduct(${p.id})">
+                        DELETE
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+        }).join("");
+}
+
+
+/* =========================================================
+   PRODUCT SECURITY
+========================================================= */
+
+function hasPin(){
+
+    return !!localStorage.getItem(
+        "myPOS_adminPin"
+    );
+}
+
+
+function requestEditProduct(id){
+
+    const action =
+        () => openProductModal(id);
+
+
+    requireAdmin(action);
+}
+
+
+function requestDeleteProduct(id){
+
     const action = () => {
+
+        const product =
+            products.find(
+                p => p.id === id
+            );
+
+        if(!product) return;
+
+
         if(!confirm(
             `Delete "${product.name}"?`
         )){
             return;
         }
+
+
         products =
-            products.filter(p => p.id !== id);
+            products.filter(
+                p => p.id !== id
+            );
+
+
         saveProducts();
+
         renderProductList();
+
         renderPOSProducts();
+
         updateDashboard();
-        showToast("Product deleted.");
-    };
-    if(hasAdminPassword()){
-        openAdminLogin(action);
-    }else{
-        action();
-    }
-}
-/* =====================================================
-   POS
-===================================================== */
-function renderPOSProducts(search = ""){
-    const container =
-        document.getElementById("posProducts");
-    const query =
-        search.toLowerCase().trim();
-    const filtered =
-        products.filter(product =>
-            product.name.toLowerCase().includes(query) ||
-            (product.category || "")
-                .toLowerCase()
-                .includes(query)
+
+        showToast(
+            "Product deleted."
         );
+    };
+
+
+    requireAdmin(action);
+}
+
+
+/* =========================================================
+   POS PRODUCT GRID
+========================================================= */
+
+function renderPOSProducts(search = ""){
+
+    const container =
+        document.getElementById(
+            "posProducts"
+        );
+
+
+    const q =
+        search.toLowerCase().trim();
+
+
+    const filtered =
+        products.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q)
+        );
+
+
     if(filtered.length === 0){
+
         container.innerHTML = `
-            <div class="empty"
-                 style="grid-column:1/-1">
-                <div class="empty-icon">📦</div>
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    🛒
+                </div>
+
                 <p>
-                    ${products.length === 0
-                    ? "Add products first."
-                    : "No products found."}
+                    ${
+                        products.length
+                        ? "No products found."
+                        : "Add products before making a sale."
+                    }
                 </p>
+
             </div>
+
         `;
+
         return;
     }
+
+
     container.innerHTML =
-        filtered.map(product => `
-            <button
-                class="product-card"
-                onclick="addToCart(${product.id})"
-                style="text-align:left">
-                <div class="product-picture">
-                    📦
+        filtered.map(p => `
+
+            <button class="product-card"
+                    onclick="addToCart(${p.id})">
+
+                <div class="product-image">
+
+                    ${
+                        p.image
+                        ? `<img src="${p.image}" alt="">`
+                        : "📦"
+                    }
+
                 </div>
+
                 <div class="product-name">
-                    ${escapeHTML(product.name)}
+                    ${escapeHTML(p.name)}
                 </div>
+
                 <div class="product-category">
-                    ${escapeHTML(product.category || "General")}
+                    ${escapeHTML(p.category)}
                 </div>
+
                 <div class="product-price">
-                    M ${Number(product.sellingPrice).toFixed(2)}
+                    ${money(p.sellingPrice)}
                 </div>
+
                 <div class="stock ${
-                    product.stock <= (product.lowStock || 5)
-                    ? "low"
-                    : "ok"
+                    p.stock <= (p.lowStock || 5)
+                    ? "stock-low"
+                    : "stock-ok"
                 }">
-                    Stock: ${product.stock}
+
+                    Stock: ${p.stock}
+
                 </div>
+
             </button>
+
         `).join("");
 }
+
+
+/* =========================================================
+   CART
+========================================================= */
+
 function addToCart(id){
+
     const product =
-        products.find(p => p.id === id);
+        products.find(
+            p => p.id === id
+        );
+
+
     if(!product) return;
+
+
     if(product.stock <= 0){
-        showToast("This product is out of stock.");
+
+        showToast(
+            "This product is out of stock."
+        );
+
         return;
     }
+
+
     const existing =
-        cart.find(item => item.productId === id);
+        cart.find(
+            i => i.productId === id
+        );
+
+
     if(existing){
+
         if(existing.quantity >= product.stock){
-            showToast("Not enough stock available.");
+
+            showToast(
+                "Not enough stock."
+            );
+
             return;
         }
+
         existing.quantity++;
+
     }else{
+
         cart.push({
             productId:id,
             quantity:1
         });
+
     }
+
+
     renderCart();
 }
-function renderCart(){
-    const container =
-        document.getElementById("cartList");
-    if(cart.length === 0){
-        container.innerHTML = `
-            <div class="empty">
-                <div class="empty-icon">🛒</div>
-                <p>Your cart is empty.</p>
-            </div>
-        `;
-        updateTotals();
-        return;
-    }
-    container.innerHTML =
-        cart.map(item => {
-            const product =
-                products.find(
-                    p => p.id === item.productId
-                );
-            if(!product) return "";
-            const subtotal =
-                product.sellingPrice *
-                item.quantity;
-            return `
-            <div class="list-row">
-                <div class="row-left">
-                    <div class="row-icon">
-                        📦
-                    </div>
-                    <div>
-                        <div class="row-name">
-                            ${escapeHTML(product.name)}
-                        </div>
-                        <div class="row-small">
-                            M ${product.sellingPrice.toFixed(2)}
-                            × ${item.quantity}
-                        </div>
-                    </div>
-                </div>
-                <div class="row-right">
-                    <div class="row-price">
-                        M ${subtotal.toFixed(2)}
-                    </div>
-                    <div style="margin-top:6px">
-                        <button
-                            class="small-btn"
-                            style="background:#f0f3f2;width:30px"
-                            onclick="changeQuantity(${product.id},-1)">
-                            −
-                        </button>
-                        <button
-                            class="small-btn"
-                            style="background:#e5f8f2;width:30px"
-                            onclick="changeQuantity(${product.id},1)">
-                            +
-                        </button>
-                    </div>
-                </div>
-            </div>
-            `;
-        }).join("");
-    updateTotals();
-}
-function changeQuantity(id,amount){
+
+
+function changeQuantity(id, amount){
+
     const item =
-        cart.find(i => i.productId === id);
+        cart.find(
+            i => i.productId === id
+        );
+
     const product =
-        products.find(p => p.id === id);
+        products.find(
+            p => p.id === id
+        );
+
+
     if(!item || !product) return;
+
+
     item.quantity += amount;
+
+
     if(item.quantity <= 0){
+
         cart =
             cart.filter(
                 i => i.productId !== id
             );
+
     }
+
+
     if(item.quantity > product.stock){
-        item.quantity = product.stock;
-        showToast("Maximum available stock reached.");
+
+        item.quantity =
+            product.stock;
+
+        showToast(
+            "Maximum stock reached."
+        );
     }
+
+
     renderCart();
 }
+
+
+function renderCart(){
+
+    const list =
+        document.getElementById(
+            "cartList"
+        );
+
+
+    if(cart.length === 0){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    🛒
+                </div>
+
+                <p>
+                    Your cart is empty.
+                </p>
+
+            </div>
+
+        `;
+
+        updateTotals();
+
+        return;
+    }
+
+
+    list.innerHTML =
+        cart.map(item => {
+
+            const product =
+                products.find(
+                    p => p.id === item.productId
+                );
+
+
+            if(!product) return "";
+
+
+            const total =
+                product.sellingPrice *
+                item.quantity;
+
+
+            return `
+
+            <div class="list-row">
+
+                <div class="row-left">
+
+                    <div class="row-icon">
+                        📦
+                    </div>
+
+                    <div>
+
+                        <div class="row-name">
+                            ${escapeHTML(product.name)}
+                        </div>
+
+                        <div class="row-small">
+                            ${money(product.sellingPrice)}
+                            each
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row-right">
+
+                    <div class="row-price">
+                        ${money(total)}
+                    </div>
+
+                    <div class="qty-controls">
+
+                        <button class="qty-btn"
+                                onclick="changeQuantity(${product.id},-1)">
+                            −
+                        </button>
+
+                        <span class="qty-number">
+                            ${item.quantity}
+                        </span>
+
+                        <button class="qty-btn"
+                                onclick="changeQuantity(${product.id},1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            `;
+
+        }).join("");
+
+
+    updateTotals();
+}
+
+
 function clearCart(){
+
     cart = [];
+
     renderCart();
-    showToast("Cart cleared.");
+
+    showToast(
+        "Cart cleared."
+    );
 }
-function updateTotals(){
+
+
+/* =========================================================
+   TOTALS
+========================================================= */
+
+function getCartSubtotal(){
+
     let subtotal = 0;
+
+
     cart.forEach(item => {
+
         const product =
             products.find(
                 p => p.id === item.productId
             );
+
+
         if(product){
+
             subtotal +=
                 product.sellingPrice *
                 item.quantity;
+
         }
+
     });
-    document.getElementById("subtotal")
-        .textContent =
-        "M " + subtotal.toFixed(2);
-    document.getElementById("grandTotal")
-        .textContent =
-        "M " + subtotal.toFixed(2);
-    document.getElementById("discountDisplay")
-        .textContent =
-        "M 0.00";
+
+
+    return subtotal;
 }
-/* =====================================================
-   COMPLETE SALE
-===================================================== */
-function completeSale(){
+
+
+function getCurrentDiscount(){
+
+    return Math.max(
+        0,
+        Number(
+            document.getElementById(
+                "discountInput"
+            )?.value || 0
+        )
+    );
+}
+
+
+function calculateTotals(){
+
+    const subtotal =
+        getCartSubtotal();
+
+
+    let discount =
+        getCurrentDiscount();
+
+
+    if(discount > subtotal){
+        discount = subtotal;
+    }
+
+
+    const taxable =
+        Math.max(
+            0,
+            subtotal - discount
+        );
+
+
+    const tax =
+        taxable *
+        (Number(settings.taxRate) / 100);
+
+
+    const total =
+        taxable + tax;
+
+
+    return {
+        subtotal,
+        discount,
+        taxable,
+        tax,
+        total
+    };
+}
+
+
+function updateTotals(){
+
+    const totals =
+        calculateTotals();
+
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        money(totals.subtotal);
+
+
+    document.getElementById(
+        "discountDisplay"
+    ).textContent =
+        money(totals.discount);
+
+
+    document.getElementById(
+        "taxDisplay"
+    ).textContent =
+        money(totals.tax);
+
+
+    document.getElementById(
+        "grandTotal"
+    ).textContent =
+        money(totals.total);
+}
+
+
+/* =========================================================
+   CUSTOMER SELECT
+========================================================= */
+
+function populateCustomerSelect(){
+
+    const select =
+        document.getElementById(
+            "saleCustomer"
+        );
+
+
+    select.innerHTML = `
+        <option value="">
+            Walk-in Customer
+        </option>
+    `;
+
+
+    customers.forEach(c => {
+
+        select.innerHTML += `
+            <option value="${c.id}">
+                ${escapeHTML(c.name)}
+            </option>
+        `;
+
+    });
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout(){
+
     if(cart.length === 0){
-        showToast("Your cart is empty.");
+
+        showToast(
+            "Your cart is empty."
+        );
+
         return;
     }
-    let total = 0;
-    let profit = 0;
-    cart.forEach(item => {
-        const product =
-            products.find(
-                p => p.id === item.productId
+
+
+    const totals =
+        calculateTotals();
+
+
+    document.getElementById(
+        "checkoutTotal"
+    ).textContent =
+        money(totals.total);
+
+
+    document.getElementById(
+        "cashReceived"
+    ).value = "";
+
+
+    selectedPayment = "Cash";
+
+
+    document
+        .querySelectorAll(".payment-btn")
+        .forEach(btn => {
+
+            btn.classList.toggle(
+                "selected",
+                btn.dataset.method === "Cash"
             );
-        if(product){
-            total +=
-                product.sellingPrice *
-                item.quantity;
-            profit +=
-                (product.sellingPrice -
-                 product.buyingPrice) *
-                item.quantity;
+
+        });
+
+
+    document.getElementById(
+        "cashReceivedGroup"
+    ).style.display =
+        "block";
+
+
+    calculateChange();
+
+
+    openModal("checkoutModal");
+}
+
+
+function selectPayment(method,button){
+
+    selectedPayment =
+        method;
+
+
+    document
+        .querySelectorAll(".payment-btn")
+        .forEach(btn =>
+            btn.classList.remove("selected")
+        );
+
+
+    button.classList.add("selected");
+
+
+    document.getElementById(
+        "cashReceivedGroup"
+    ).style.display =
+        method === "Cash"
+        ? "block"
+        : "none";
+
+
+    if(method !== "Cash"){
+
+        document.getElementById(
+            "cashReceived"
+        ).value = "";
+
+    }
+
+
+    calculateChange();
+}
+
+
+function calculateChange(){
+
+    const totals =
+        calculateTotals();
+
+
+    const received =
+        Number(
+            document.getElementById(
+                "cashReceived"
+            ).value || 0
+        );
+
+
+    const change =
+        Math.max(
+            0,
+            received - totals.total
+        );
+
+
+    const box =
+        document.getElementById(
+            "changeBox"
+        );
+
+
+    if(selectedPayment === "Cash"){
+
+        if(received < totals.total){
+
+            box.textContent =
+                "Remaining: " +
+                money(
+                    totals.total -
+                    received
+                );
+
+        }else{
+
+            box.textContent =
+                "Change: " +
+                money(change);
+
         }
-    });
+
+    }else{
+
+        box.textContent =
+            "Payment: " +
+            selectedPayment;
+
+    }
+}
+
+
+/* =========================================================
+   COMPLETE SALE
+========================================================= */
+
+function finishSale(shouldPrint = true){
+
+    if(cart.length === 0){
+
+        showToast(
+            "Your cart is empty."
+        );
+
+        return;
+    }
+
+
+    const totals =
+        calculateTotals();
+
+
+    const received =
+        Number(
+            document.getElementById(
+                "cashReceived"
+            ).value || 0
+        );
+
+
+    if(
+        selectedPayment === "Cash" &&
+        received < totals.total
+    ){
+
+        showToast(
+            "Amount received is not enough."
+        );
+
+        return;
+    }
+
+
+    const customerId =
+        document.getElementById(
+            "saleCustomer"
+        ).value;
+
+
+    const customer =
+        customers.find(
+            c => String(c.id) === String(customerId)
+        );
+
+
     const sale = {
+
         id:Date.now(),
+
         receiptNumber:
-            "POS-" +
-            String(sales.length + 1)
-                .padStart(5,"0"),
+            generateReceiptNumber(),
+
         date:new Date().toISOString(),
-        total:total,
-        profit:profit,
+
         items:JSON.parse(
             JSON.stringify(cart)
-        )
+        ),
+
+        subtotal:totals.subtotal,
+
+        discount:totals.discount,
+
+        tax:totals.tax,
+
+        total:totals.total,
+
+        paymentMethod:selectedPayment,
+
+        amountReceived:
+            selectedPayment === "Cash"
+            ? received
+            : totals.total,
+
+        change:
+            selectedPayment === "Cash"
+            ? Math.max(
+                0,
+                received -
+                totals.total
+              )
+            : 0,
+
+        customerId:
+            customer
+            ? customer.id
+            : null,
+
+        customerName:
+            customer
+            ? customer.name
+            : "Walk-in Customer",
+
+        profit:calculateSaleProfit()
+
     };
+
+
     sales.push(sale);
+
+
     cart.forEach(item => {
+
         const product =
             products.find(
                 p => p.id === item.productId
             );
+
+
         if(product){
+
             product.stock -=
                 item.quantity;
+
         }
+
     });
-    localStorage.setItem(
-        "myPOS_sales",
-        JSON.stringify(sales)
-    );
+
+
+    saveSales();
+
     saveProducts();
+
+
     cart = [];
-    renderCart();
-    renderPOSProducts();
-    renderProductList();
-    updateDashboard();
-    showToast(
-        "Sale completed • M " +
-        total.toFixed(2)
+
+
+    closeModal(
+        "checkoutModal"
     );
-    showPage("sales");
+
+
+    renderCart();
+
+    renderPOSProducts();
+
+    renderProductList();
+
+    renderSales();
+
+    updateDashboard();
+
+
+    showToast(
+        "Sale completed: " +
+        money(sale.total)
+    );
+
+
+    if(shouldPrint){
+
+        openReceiptForSale(
+            sale.id
+        );
+
+    }
 }
-/* =====================================================
-   SALES
-===================================================== */
-function renderSales(){
-    const list =
-        document.getElementById("salesList");
-    let total = 0;
-    sales.forEach(sale => {
-        total += Number(sale.total);
+
+
+function calculateSaleProfit(){
+
+    let profit = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.productId
+            );
+
+
+        if(product){
+
+            profit +=
+                (
+                    product.sellingPrice -
+                    product.buyingPrice
+                ) *
+                item.quantity;
+
+        }
+
     });
-    document.getElementById("allSalesTotal")
-        .textContent =
-        "M " + total.toFixed(2);
-    document.getElementById("allSalesCount")
-        .textContent =
+
+
+    return profit -
+        getCurrentDiscount();
+}
+
+
+/* =========================================================
+   RECEIPT NUMBERS
+========================================================= */
+
+function generateReceiptNumber(){
+
+    const number =
+        sales.length + 1;
+
+
+    return (
+        "R-" +
+        new Date()
+            .getFullYear() +
+        "-" +
+        String(number)
+            .padStart(5,"0")
+    );
+}
+
+
+/* =========================================================
+   SALES
+========================================================= */
+
+function renderSales(){
+
+    const list =
+        document.getElementById(
+            "salesList"
+        );
+
+
+    const total =
+        sales.reduce(
+            (sum,sale) =>
+                sum + Number(sale.total),
+            0
+        );
+
+
+    document.getElementById(
+        "allSalesTotal"
+    ).textContent =
+        money(total);
+
+
+    document.getElementById(
+        "allSalesCount"
+    ).textContent =
         sales.length;
+
+
     if(sales.length === 0){
+
         list.innerHTML = `
+
             <div class="empty">
-                <div class="empty-icon">🧾</div>
-                <p>No sales yet.</p>
+
+                <div class="empty-icon">
+                    🧾
+                </div>
+
+                <p>
+                    No sales yet.
+                </p>
+
             </div>
         `;
+
         return;
     }
+
+
     list.innerHTML =
         [...sales]
         .reverse()
         .map(sale => {
+
             const date =
                 new Date(sale.date);
+
+
             return `
+
             <div class="list-row">
+
                 <div class="row-left">
+
                     <div class="row-icon">
                         🧾
                     </div>
+
                     <div>
+
                         <div class="row-name">
                             ${sale.receiptNumber}
                         </div>
+
                         <div class="row-small">
                             ${date.toLocaleDateString()}
                             •
@@ -1821,320 +4230,1818 @@ function renderSales(){
                                 hour:"2-digit",
                                 minute:"2-digit"
                             })}
+                            •
+                            ${escapeHTML(sale.paymentMethod)}
                         </div>
+
                     </div>
+
                 </div>
+
                 <div class="row-right">
+
                     <div class="row-price">
-                        M ${Number(sale.total).toFixed(2)}
+                        ${money(sale.total)}
                     </div>
-                    <div class="row-small">
-                        Profit M ${Number(sale.profit).toFixed(2)}
+
+                    <div style="display:flex;gap:5px;margin-top:6px">
+
+                        <button class="small-btn edit-btn"
+                                onclick="openReceiptForSale(${sale.id})">
+                            VIEW
+                        </button>
+
                     </div>
+
                 </div>
+
             </div>
+
             `;
+
         }).join("");
 }
-/* =====================================================
-   DASHBOARD
-===================================================== */
-function updateDashboard(){
-    const today =
-        new Date().toDateString();
-    let todaySales = 0;
-    let todayProfit = 0;
-    let todayTransactions = 0;
-    sales.forEach(sale => {
-        const date =
-            new Date(sale.date);
-        if(date.toDateString() === today){
-            todaySales +=
-                Number(sale.total);
-            todayProfit +=
-                Number(sale.profit);
-            todayTransactions++;
-        }
+
+
+/* =========================================================
+   RECEIPT HTML
+========================================================= */
+
+function receiptHTML(sale){
+
+    const date =
+        new Date(sale.date);
+
+
+    let html = `
+
+    <div class="receipt"
+         id="receiptContent">
+
+        <div class="receipt-center">
+
+            ${
+                settings.logo
+                ? `
+                <img src="${settings.logo}"
+                     style="max-width:100px;max-height:60px;object-fit:contain">
+                `
+                : ""
+            }
+
+            <div class="receipt-title">
+                ${escapeHTML(settings.shopName)}
+            </div>
+
+            ${
+                settings.receiptHeader
+                ? `<div>${escapeHTML(settings.receiptHeader)}</div>`
+                : ""
+            }
+
+            ${
+                settings.address
+                ? `<div>${escapeHTML(settings.address)}</div>`
+                : ""
+            }
+
+            ${
+                settings.phone
+                ? `<div>${escapeHTML(settings.phone)}</div>`
+                : ""
+            }
+
+            ${
+                settings.email
+                ? `<div>${escapeHTML(settings.email)}</div>`
+                : ""
+            }
+
+        </div>
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-row">
+            <span>Receipt</span>
+            <span>${escapeHTML(sale.receiptNumber)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Date</span>
+            <span>${date.toLocaleDateString()}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Time</span>
+            <span>${date.toLocaleTimeString([],{
+                hour:"2-digit",
+                minute:"2-digit"
+            })}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Customer</span>
+            <span>${escapeHTML(sale.customerName)}</span>
+        </div>
+
+        <div class="receipt-line"></div>
+
+    `;
+
+
+    sale.items.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.productId
+            );
+
+
+        const name =
+            product
+            ? product.name
+            : "Product";
+
+
+        const price =
+            product
+            ? product.sellingPrice
+            : 0;
+
+
+        const lineTotal =
+            price *
+            item.quantity;
+
+
+        html += `
+
+        <div class="receipt-item">
+
+            <div>
+                ${escapeHTML(name)}
+            </div>
+
+            <div class="receipt-row">
+
+                <span>
+                    ${item.quantity} × ${money(price)}
+                </span>
+
+                <span>
+                    ${money(lineTotal)}
+                </span>
+
+            </div>
+
+        </div>
+
+        `;
+
     });
-    const lowStock =
-        products.filter(
-            p => p.stock <= (p.lowStock || 5)
-        ).length;
-    document.getElementById("todaySales")
-        .textContent =
-        "M " + todaySales.toFixed(2);
-    document.getElementById("todayProfit")
-        .textContent =
-        "M " + todayProfit.toFixed(2);
-    document.getElementById("todayTransactions")
-        .textContent =
-        todayTransactions;
-    document.getElementById("lowStockCount")
-        .textContent =
-        lowStock;
-    document.getElementById("reportRevenue")
-        .textContent =
-        "M " +
-        sales.reduce(
-            (sum,s) => sum + Number(s.total),
-            0
-        ).toFixed(2);
-    document.getElementById("reportProfit")
-        .textContent =
-        "M " +
-        sales.reduce(
-            (sum,s) => sum + Number(s.profit),
-            0
-        ).toFixed(2);
+
+
+    html += `
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-row">
+            <span>Subtotal</span>
+            <span>${money(sale.subtotal)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Discount</span>
+            <span>${money(sale.discount)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Tax</span>
+            <span>${money(sale.tax)}</span>
+        </div>
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-row receipt-total">
+            <span>TOTAL</span>
+            <span>${money(sale.total)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Payment</span>
+            <span>${escapeHTML(sale.paymentMethod)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Received</span>
+            <span>${money(sale.amountReceived)}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Change</span>
+            <span>${money(sale.change)}</span>
+        </div>
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-center">
+
+            ${escapeHTML(
+                settings.receiptFooter
+            ).replace(/\n/g,"<br>")}
+
+        </div>
+
+    </div>
+
+    `;
+
+
+    return html;
 }
-/* =====================================================
-   SECURITY
-===================================================== */
-function hasAdminPassword(){
-    return !!localStorage.getItem(
-        "myPOS_adminPassword"
-    );
-}
-function openSecurityModal(){
-    document.getElementById("newPassword").value = "";
-    document.getElementById("confirmPassword").value = "";
-    openModal("securityModal");
-}
-function saveSecurity(){
-    const password =
-        document.getElementById("newPassword")
-        .value;
-    const confirm =
-        document.getElementById("confirmPassword")
-        .value;
-    if(password.length < 4){
-        showToast(
-            "Password must be at least 4 characters."
+
+
+function openReceiptForSale(id){
+
+    const sale =
+        sales.find(
+            s => s.id === id
         );
-        return;
-    }
-    if(password !== confirm){
-        showToast(
-            "Passwords do not match."
-        );
-        return;
-    }
-    localStorage.setItem(
-        "myPOS_adminPassword",
-        password
-    );
-    closeModal("securityModal");
-    showToast("Admin password saved.");
-}
-function removeSecurity(){
-    if(!hasAdminPassword()){
-        showToast("No admin password is set.");
-        return;
-    }
-    const password =
-        prompt(
-            "Enter the current admin password:"
-        );
-    if(password !==
-       localStorage.getItem("myPOS_adminPassword")){
-        showToast("Incorrect password.");
-        return;
-    }
-    localStorage.removeItem(
-        "myPOS_adminPassword"
-    );
-    closeModal("securityModal");
-    showToast("Admin password removed.");
-}
-/* =====================================================
-   ADMIN LOGIN
-===================================================== */
-let pendingAdminAction = null;
-function openAdminLogin(action){
-    pendingAdminAction = action;
-    document.getElementById("loginPassword")
-        .value = "";
-    openModal("loginModal");
-}
-function checkAdminPassword(){
-    const entered =
-        document.getElementById("loginPassword")
-        .value;
-    const saved =
-        localStorage.getItem(
-            "myPOS_adminPassword"
-        );
-    if(entered !== saved){
-        showToast("Incorrect password.");
-        return;
-    }
-    closeModal("loginModal");
-    if(typeof pendingAdminAction === "function"){
-        const action =
-            pendingAdminAction;
-        pendingAdminAction = null;
-        action();
-    }
-}
-/* =====================================================
-   RECEIPT SETTINGS
-===================================================== */
-function openReceiptSettings(){
-    document.getElementById("receiptFooter")
-        .value =
-        settings.receiptFooter ||
-        "Thank you for your business!";
+
+
+    if(!sale) return;
+
+
+    document.getElementById(
+        "printArea"
+    ).innerHTML =
+        receiptHTML(sale);
+
+
     openModal("receiptModal");
 }
-function saveReceiptSettings(){
-    settings.receiptFooter =
-        document.getElementById("receiptFooter")
-        .value.trim();
-    localStorage.setItem(
-        "myPOS_settings",
-        JSON.stringify(settings)
+
+
+/* =========================================================
+   PRINT RECEIPT
+========================================================= */
+
+function printReceipt(){
+
+    window.print();
+}
+
+
+function testBrowserPrint(){
+
+    showToast(
+        "Opening device print system..."
     );
-    closeModal("receiptModal");
-    showToast("Receipt settings saved.");
+
+    setTimeout(() => {
+        window.print();
+    },250);
 }
-/* =====================================================
-   DATA BACKUP
-===================================================== */
-function openDataSettings(){
-    openModal("dataModal");
-}
-function backupData(){
-    const data = {
-        products:products,
-        sales:sales,
-        settings:settings,
-        adminPassword:
-            localStorage.getItem(
-                "myPOS_adminPassword"
-            )
+
+
+function printCurrentTestReceipt(){
+
+    const testSale = {
+
+        receiptNumber:"TEST-00001",
+
+        date:new Date().toISOString(),
+
+        customerName:"Test Customer",
+
+        items:[],
+
+        subtotal:100,
+
+        discount:0,
+
+        tax:0,
+
+        total:100,
+
+        paymentMethod:"Cash",
+
+        amountReceived:100,
+
+        change:0
+
     };
-    const blob =
-        new Blob(
-            [JSON.stringify(data,null,2)],
-            {type:"application/json"}
-        );
-    const url =
-        URL.createObjectURL(blob);
-    const a =
-        document.createElement("a");
-    a.href = url;
-    a.download =
-        "my-pos-backup.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("Backup created.");
+
+
+    document.getElementById(
+        "printArea"
+    ).innerHTML =
+        receiptHTML(testSale);
+
+
+    setTimeout(() => {
+        window.print();
+    },250);
 }
-function restoreData(event){
-    const file =
-        event.target.files[0];
-    if(!file) return;
-    const reader =
-        new FileReader();
-    reader.onload = function(e){
-        try{
-            const data =
-                JSON.parse(e.target.result);
-            if(!data.products ||
-               !data.sales ||
-               !data.settings){
-                throw new Error(
-                    "Invalid backup"
-                );
+
+
+/* =========================================================
+   BLUETOOTH PRINTER
+========================================================= */
+
+async function connectBluetoothPrinter(){
+
+    if(!navigator.bluetooth){
+
+        showToast(
+            "Web Bluetooth is not available in this browser."
+        );
+
+        return;
+    }
+
+
+    try{
+
+        document.getElementById(
+            "printerStatus"
+        ).textContent =
+            "Searching for Bluetooth devices...";
+
+
+        bluetoothDevice =
+            await navigator.bluetooth.requestDevice({
+
+                acceptAllDevices:true,
+
+                optionalServices:[
+                    "000018f0-0000-1000-8000-00805f9b34fb"
+                ]
+
+            });
+
+
+        document.getElementById(
+            "printerStatus"
+        ).textContent =
+            "Found: " +
+            (bluetoothDevice.name || "Bluetooth device");
+
+
+        bluetoothDevice.addEventListener(
+            "gattserverdisconnected",
+            () => {
+
+                bluetoothCharacteristic =
+                    null;
+
+                document.getElementById(
+                    "printerStatus"
+                ).textContent =
+                    "Printer disconnected.";
+
             }
-            products =
-                data.products;
-            sales =
-                data.sales;
-            settings =
-                data.settings;
-            saveProducts();
-            localStorage.setItem(
-                "myPOS_sales",
-                JSON.stringify(sales)
+        );
+
+
+        if(!bluetoothDevice.gatt){
+
+            showToast(
+                "Device does not expose a GATT connection."
             );
-            localStorage.setItem(
-                "myPOS_settings",
-                JSON.stringify(settings)
-            );
-            if(data.adminPassword){
-                localStorage.setItem(
-                    "myPOS_adminPassword",
-                    data.adminPassword
-                );
+
+            return;
+        }
+
+
+        const server =
+            await bluetoothDevice.gatt.connect();
+
+
+        const services =
+            await server.getPrimaryServices();
+
+
+        let writable = null;
+
+
+        for(const service of services){
+
+            let characteristics = [];
+
+
+            try{
+
+                characteristics =
+                    await service.getCharacteristics();
+
+            }catch(e){
+
+                continue;
+
             }
-            applySettings();
-            updateDashboard();
-            renderProductList();
-            renderPOSProducts();
-            renderSales();
+
+
+            for(
+                const characteristic
+                of characteristics
+            ){
+
+                const props =
+                    characteristic.properties;
+
+
+                if(
+                    props.write ||
+                    props.writeWithoutResponse
+                ){
+
+                    writable =
+                        characteristic;
+
+                    break;
+
+                }
+
+            }
+
+
+            if(writable) break;
+        }
+
+
+        bluetoothCharacteristic =
+            writable;
+
+
+        if(writable){
+
+            document.getElementById(
+                "printerStatus"
+            ).textContent =
+                "Connected: " +
+                (bluetoothDevice.name || "Bluetooth printer");
+
             showToast(
-                "Backup restored successfully."
+                "Bluetooth printer connected."
             );
-        }catch(error){
+
+        }else{
+
+            document.getElementById(
+                "printerStatus"
+            ).textContent =
+                "Connected, but no writable printer characteristic was found.";
+
             showToast(
-                "This backup file is not valid."
+                "Printer protocol could not be detected."
             );
         }
+
+
+    }catch(error){
+
+        console.error(error);
+
+
+        document.getElementById(
+            "printerStatus"
+        ).textContent =
+            "Bluetooth connection cancelled or failed.";
+
+
+        showToast(
+            "Bluetooth connection failed."
+        );
+    }
+}
+
+
+/* =========================================================
+   BLUETOOTH ESC/POS
+========================================================= */
+
+function buildEscPosReceipt(sale){
+
+    const ESC =
+        "\x1B";
+
+    const GS =
+        "\x1D";
+
+    const LF =
+        "\x0A";
+
+
+    let text = "";
+
+
+    text += ESC + "@";
+
+    text += ESC + "a" + "\x01";
+
+    text += settings.shopName + LF;
+
+    if(settings.address)
+        text += settings.address + LF;
+
+    if(settings.phone)
+        text += settings.phone + LF;
+
+    text += "--------------------------------" + LF;
+
+    text +=
+        "Receipt: " +
+        sale.receiptNumber +
+        LF;
+
+    text +=
+        "Date: " +
+        new Date(sale.date)
+            .toLocaleString() +
+        LF;
+
+    text +=
+        "Customer: " +
+        sale.customerName +
+        LF;
+
+    text +=
+        "--------------------------------" +
+        LF;
+
+
+    sale.items.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.productId
+            );
+
+
+        const name =
+            product
+            ? product.name
+            : "Product";
+
+
+        const price =
+            product
+            ? product.sellingPrice
+            : 0;
+
+
+        text +=
+            name +
+            LF;
+
+        text +=
+            item.quantity +
+            " x " +
+            money(price) +
+            " = " +
+            money(
+                price *
+                item.quantity
+            ) +
+            LF;
+
+    });
+
+
+    text +=
+        "--------------------------------" +
+        LF;
+
+    text +=
+        "Subtotal: " +
+        money(sale.subtotal) +
+        LF;
+
+    text +=
+        "Discount: " +
+        money(sale.discount) +
+        LF;
+
+    text +=
+        "Tax: " +
+        money(sale.tax) +
+        LF;
+
+    text +=
+        "TOTAL: " +
+        money(sale.total) +
+        LF;
+
+    text +=
+        "Payment: " +
+        sale.paymentMethod +
+        LF;
+
+    text +=
+        "Received: " +
+        money(sale.amountReceived) +
+        LF;
+
+    text +=
+        "Change: " +
+        money(sale.change) +
+        LF;
+
+    text +=
+        "--------------------------------" +
+        LF;
+
+    text +=
+        settings.receiptFooter +
+        LF +
+        LF +
+        LF;
+
+
+    text +=
+        GS +
+        "V" +
+        "\x00";
+
+
+    return new TextEncoder().encode(
+        text
+    );
+}
+
+
+async function sendBluetoothReceipt(sale){
+
+    if(!bluetoothCharacteristic){
+
+        throw new Error(
+            "No writable Bluetooth printer connected."
+        );
+
+    }
+
+
+    const data =
+        buildEscPosReceipt(sale);
+
+
+    const chunkSize =
+        100;
+
+
+    for(
+        let i = 0;
+        i < data.length;
+        i += chunkSize
+    ){
+
+        const chunk =
+            data.slice(
+                i,
+                i + chunkSize
+            );
+
+
+        if(
+            bluetoothCharacteristic
+                .properties
+                .writeWithoutResponse
+        ){
+
+            await bluetoothCharacteristic
+                .writeValueWithoutResponse(
+                    chunk
+                );
+
+        }else{
+
+            await bluetoothCharacteristic
+                .writeValue(
+                    chunk
+                );
+
+        }
+
+    }
+
+
+    showToast(
+        "Receipt sent to Bluetooth printer."
+    );
+}
+
+
+/* =========================================================
+   CUSTOMERS
+========================================================= */
+
+function openCustomerModal(id = null){
+
+    document.getElementById(
+        "editingCustomerId"
+    ).value =
+        id || "";
+
+
+    if(id){
+
+        const customer =
+            customers.find(
+                c => c.id === id
+            );
+
+
+        if(!customer) return;
+
+
+        document.getElementById(
+            "customerName"
+        ).value =
+            customer.name;
+
+
+        document.getElementById(
+            "customerPhone"
+        ).value =
+            customer.phone;
+
+
+        document.getElementById(
+            "customerNotes"
+        ).value =
+            customer.notes;
+
+    }else{
+
+        document.getElementById(
+            "customerName"
+        ).value = "";
+
+        document.getElementById(
+            "customerPhone"
+        ).value = "";
+
+        document.getElementById(
+            "customerNotes"
+        ).value = "";
+
+    }
+
+
+    openModal("customerModal");
+}
+
+
+function saveCustomer(){
+
+    const name =
+        document.getElementById(
+            "customerName"
+        ).value.trim();
+
+
+    const phone =
+        document.getElementById(
+            "customerPhone"
+        ).value.trim();
+
+
+    const notes =
+        document.getElementById(
+            "customerNotes"
+        ).value.trim();
+
+
+    const id =
+        Number(
+            document.getElementById(
+                "editingCustomerId"
+            ).value
+        );
+
+
+    if(!name){
+
+        showToast(
+            "Enter the customer's name."
+        );
+
+        return;
+    }
+
+
+    if(id){
+
+        const customer =
+            customers.find(
+                c => c.id === id
+            );
+
+
+        if(customer){
+
+            customer.name = name;
+            customer.phone = phone;
+            customer.notes = notes;
+
+        }
+
+    }else{
+
+        customers.push({
+
+            id:Date.now(),
+
+            name:name,
+
+            phone:phone,
+
+            notes:notes,
+
+            createdAt:
+                new Date().toISOString()
+
+        });
+
+    }
+
+
+    saveCustomers();
+
+    closeModal(
+        "customerModal"
+    );
+
+    renderCustomers();
+
+    populateCustomerSelect();
+
+    showToast(
+        "Customer saved."
+    );
+}
+
+
+function renderCustomers(search = ""){
+
+    const list =
+        document.getElementById(
+            "customerList"
+        );
+
+
+    const q =
+        search.toLowerCase().trim();
+
+
+    const filtered =
+        customers.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            c.phone.toLowerCase().includes(q)
+        );
+
+
+    if(filtered.length === 0){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    👥
+                </div>
+
+                <p>
+                    ${
+                        customers.length
+                        ? "No customers found."
+                        : "No customers yet."
+                    }
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    list.innerHTML =
+        filtered.map(c => `
+
+            <div class="list-row">
+
+                <div class="row-left">
+
+                    <div class="row-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <div class="row-name">
+                            ${escapeHTML(c.name)}
+                        </div>
+
+                        <div class="row-small">
+                            ${escapeHTML(c.phone || "No phone")}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row-right">
+
+                    <button class="small-btn edit-btn"
+                            onclick="openCustomerModal(${c.id})">
+                        EDIT
+                    </button>
+
+                    <button class="small-btn delete-btn"
+                            style="margin-top:5px"
+                            onclick="deleteCustomer(${c.id})">
+                        DELETE
+                    </button>
+
+                </div>
+
+            </div>
+
+        `).join("");
+}
+
+
+function deleteCustomer(id){
+
+    if(!confirm(
+        "Delete this customer?"
+    )){
+        return;
+    }
+
+
+    customers =
+        customers.filter(
+            c => c.id !== id
+        );
+
+
+    saveCustomers();
+
+    renderCustomers();
+
+    populateCustomerSelect();
+
+    showToast(
+        "Customer deleted."
+    );
+}
+
+
+/* =========================================================
+   RECEIPT SETTINGS
+========================================================= */
+
+function openReceiptSettings(){
+
+    document.getElementById(
+        "currency"
+    ).value =
+        settings.currency;
+
+
+    document.getElementById(
+        "taxRate"
+    ).value =
+        settings.taxRate;
+
+
+    document.getElementById(
+        "receiptSize"
+    ).value =
+        settings.receiptSize;
+
+
+    document.getElementById(
+        "receiptFooter"
+    ).value =
+        settings.receiptFooter;
+
+
+    document.getElementById(
+        "receiptHeader"
+    ).value =
+        settings.receiptHeader;
+
+
+    openModal("receiptModal");
+}
+
+
+function saveReceiptSettings(){
+
+    settings.currency =
+        document.getElementById(
+            "currency"
+        ).value;
+
+
+    settings.taxRate =
+        Number(
+            document.getElementById(
+                "taxRate"
+            ).value
+        ) || 0;
+
+
+    settings.receiptSize =
+        document.getElementById(
+            "receiptSize"
+        ).value;
+
+
+    settings.receiptFooter =
+        document.getElementById(
+            "receiptFooter"
+        ).value.trim();
+
+
+    settings.receiptHeader =
+        document.getElementById(
+            "receiptHeader"
+        ).value.trim();
+
+
+    saveSettings();
+
+    closeModal(
+        "receiptModal"
+    );
+
+    updateTotals();
+
+    showToast(
+        "Receipt settings saved."
+    );
+}
+
+
+/* =========================================================
+   ADMIN PIN
+========================================================= */
+
+function openSecurityModal(){
+
+    document.getElementById(
+        "newPin"
+    ).value = "";
+
+    document.getElementById(
+        "confirmPin"
+    ).value = "";
+
+    openModal(
+        "securityModal"
+    );
+}
+
+
+function savePin(){
+
+    const pin =
+        document.getElementById(
+            "newPin"
+        ).value;
+
+
+    const confirm =
+        document.getElementById(
+            "confirmPin"
+        ).value;
+
+
+    if(!/^\d{4,8}$/.test(pin)){
+
+        showToast(
+            "PIN must contain 4–8 digits."
+        );
+
+        return;
+    }
+
+
+    if(pin !== confirm){
+
+        showToast(
+            "PINs do not match."
+        );
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "myPOS_adminPin",
+        pin
+    );
+
+
+    closeModal(
+        "securityModal"
+    );
+
+
+    showToast(
+        "Admin PIN saved."
+    );
+}
+
+
+function removePin(){
+
+    if(!hasPin()){
+
+        showToast(
+            "No PIN is currently set."
+        );
+
+        return;
+    }
+
+
+    requireAdmin(() => {
+
+        localStorage.removeItem(
+            "myPOS_adminPin"
+        );
+
+        closeModal(
+            "securityModal"
+        );
+
+        showToast(
+            "Admin PIN removed."
+        );
+
+    });
+}
+
+
+function requireAdmin(action){
+
+    if(!hasPin()){
+
+        action();
+
+        return;
+    }
+
+
+    pendingAdminAction =
+        action;
+
+
+    document.getElementById(
+        "loginPin"
+    ).value = "";
+
+
+    openModal(
+        "loginModal"
+    );
+}
+
+
+function checkPin(){
+
+    const entered =
+        document.getElementById(
+            "loginPin"
+        ).value;
+
+
+    const saved =
+        localStorage.getItem(
+            "myPOS_adminPin"
+        );
+
+
+    if(entered !== saved){
+
+        showToast(
+            "Incorrect PIN."
+        );
+
+        return;
+    }
+
+
+    closeModal(
+        "loginModal"
+    );
+
+
+    if(
+        typeof pendingAdminAction ===
+        "function"
+    ){
+
+        const action =
+            pendingAdminAction;
+
+        pendingAdminAction =
+            null;
+
+        action();
+
+    }
+}
+
+
+/* =========================================================
+   REPORTS
+========================================================= */
+
+function renderReports(){
+
+    const now =
+        new Date();
+
+
+    const today =
+        now.toDateString();
+
+
+    const month =
+        now.getFullYear() +
+        "-" +
+        now.getMonth();
+
+
+    let todayRevenue = 0;
+
+    let monthRevenue = 0;
+
+    let profit = 0;
+
+
+    const quantities = {};
+
+
+    sales.forEach(sale => {
+
+        const date =
+            new Date(sale.date);
+
+
+        if(
+            date.toDateString() ===
+            today
+        ){
+
+            todayRevenue +=
+                Number(sale.total);
+
+        }
+
+
+        if(
+            date.getFullYear() +
+            "-" +
+            date.getMonth() ===
+            month
+        ){
+
+            monthRevenue +=
+                Number(sale.total);
+
+        }
+
+
+        profit +=
+            Number(sale.profit || 0);
+
+
+        sale.items.forEach(item => {
+
+            quantities[item.productId] =
+                (
+                    quantities[item.productId] ||
+                    0
+                ) +
+                item.quantity;
+
+        });
+
+    });
+
+
+    let topId = null;
+
+    let topQty = 0;
+
+
+    Object.keys(quantities)
+        .forEach(id => {
+
+            if(
+                quantities[id] >
+                topQty
+            ){
+
+                topQty =
+                    quantities[id];
+
+                topId =
+                    Number(id);
+
+            }
+
+        });
+
+
+    const topProductObj =
+        products.find(
+            p => p.id === topId
+        );
+
+
+    document.getElementById(
+        "reportToday"
+    ).textContent =
+        money(todayRevenue);
+
+
+    document.getElementById(
+        "reportMonth"
+    ).textContent =
+        money(monthRevenue);
+
+
+    document.getElementById(
+        "reportProfit"
+    ).textContent =
+        money(profit);
+
+
+    document.getElementById(
+        "topProduct"
+    ).textContent =
+        topProductObj
+        ? topProductObj.name
+        : "—";
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function updateDashboard(){
+
+    const today =
+        new Date().toDateString();
+
+
+    let salesToday = 0;
+
+    let profitToday = 0;
+
+    let transactions = 0;
+
+
+    sales.forEach(sale => {
+
+        if(
+            new Date(sale.date)
+                .toDateString() ===
+            today
+        ){
+
+            salesToday +=
+                Number(sale.total);
+
+            profitToday +=
+                Number(sale.profit || 0);
+
+            transactions++;
+
+        }
+
+    });
+
+
+    const lowStock =
+        products.filter(
+            p =>
+                p.stock <=
+                (p.lowStock || 5)
+        );
+
+
+    document.getElementById(
+        "todaySales"
+    ).textContent =
+        money(salesToday);
+
+
+    document.getElementById(
+        "todayProfit"
+    ).textContent =
+        money(profitToday);
+
+
+    document.getElementById(
+        "todayTransactions"
+    ).textContent =
+        transactions;
+
+
+    document.getElementById(
+        "lowStockCount"
+    ).textContent =
+        lowStock.length;
+
+
+    const lowBox =
+        document.getElementById(
+            "dashboardLowStock"
+        );
+
+
+    if(lowStock.length === 0){
+
+        lowBox.innerHTML = `
+
+            <div class="info">
+                ✓ No low-stock products.
+            </div>
+
+        `;
+
+    }else{
+
+        lowBox.innerHTML =
+            lowStock
+            .slice(0,5)
+            .map(p => `
+
+                <div class="list"
+                     style="margin-bottom:7px">
+
+                    <div class="list-row">
+
+                        <div class="row-left">
+
+                            <div class="row-icon">
+                                ⚠️
+                            </div>
+
+                            <div>
+
+                                <div class="row-name">
+                                    ${escapeHTML(p.name)}
+                                </div>
+
+                                <div class="row-small">
+                                    Only ${p.stock} left
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `).join("");
+
+    }
+
+
+    renderReports();
+}
+
+
+/* =========================================================
+   BACKUP
+========================================================= */
+
+function openDataModal(){
+    openModal("dataModal");
+}
+
+
+function backupData(){
+
+    const data = {
+
+        version:2,
+
+        exportedAt:
+            new Date().toISOString(),
+
+        products:products,
+
+        sales:sales,
+
+        customers:customers,
+
+        settings:settings,
+
+        adminPin:
+            localStorage.getItem(
+                "myPOS_adminPin"
+            )
+
     };
+
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:"application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const a =
+        document.createElement("a");
+
+
+    a.href = url;
+
+    a.download =
+        "MY-POS-backup-" +
+        new Date()
+            .toISOString()
+            .slice(0,10) +
+        ".json";
+
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+
+    URL.revokeObjectURL(url);
+
+
+    showToast(
+        "Backup created."
+    );
+}
+
+
+function restoreData(event){
+
+    const file =
+        event.target.files[0];
+
+
+    if(!file) return;
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(e){
+
+            try{
+
+                const data =
+                    JSON.parse(
+                        e.target.result
+                    );
+
+
+                if(
+                    !data.products ||
+                    !data.sales ||
+                    !data.settings
+                ){
+
+                    throw new Error(
+                        "Invalid backup"
+                    );
+
+                }
+
+
+                products =
+                    data.products;
+
+                sales =
+                    data.sales;
+
+                customers =
+                    data.customers || [];
+
+                settings =
+                    data.settings;
+
+
+                saveProducts();
+
+                saveSales();
+
+                saveCustomers();
+
+                saveSettings();
+
+
+                if(data.adminPin){
+
+                    localStorage.setItem(
+                        "myPOS_adminPin",
+                        data.adminPin
+                    );
+
+                }
+
+
+                applySettings();
+
+                renderProductList();
+
+                renderPOSProducts();
+
+                renderSales();
+
+                renderCustomers();
+
+                updateDashboard();
+
+
+                closeModal(
+                    "dataModal"
+                );
+
+
+                showToast(
+                    "Backup restored."
+                );
+
+            }catch(error){
+
+                showToast(
+                    "Invalid backup file."
+                );
+
+            }
+
+        };
+
+
     reader.readAsText(file);
 }
+
+
 function clearAllData(){
-    const answer =
+
+    const confirmation =
         prompt(
             'Type DELETE to erase all MY POS data.'
         );
-    if(answer !== "DELETE"){
-        showToast("Nothing was deleted.");
+
+
+    if(
+        confirmation !==
+        "DELETE"
+    ){
+
+        showToast(
+            "Nothing was deleted."
+        );
+
         return;
     }
-    localStorage.removeItem("myPOS_products");
-    localStorage.removeItem("myPOS_sales");
-    localStorage.removeItem("myPOS_settings");
-    localStorage.removeItem("myPOS_adminPassword");
+
+
+    localStorage.removeItem(
+        "myPOS_products"
+    );
+
+    localStorage.removeItem(
+        "myPOS_sales"
+    );
+
+    localStorage.removeItem(
+        "myPOS_customers"
+    );
+
+    localStorage.removeItem(
+        "myPOS_settings"
+    );
+
+    localStorage.removeItem(
+        "myPOS_adminPin"
+    );
+
+
     products = [];
+
     sales = [];
-    settings = {
-        shopName:"MY POS",
-        phone:"",
-        address:"",
-        receiptFooter:
-            "Thank you for your business!"
-    };
+
+    customers = [];
+
     cart = [];
+
+
+    settings = {
+
+        shopName:"MY POS",
+
+        phone:"",
+
+        address:"",
+
+        email:"",
+
+        currency:"M",
+
+        taxRate:0,
+
+        receiptSize:"58",
+
+        receiptFooter:
+            "Thank you for your business!",
+
+        receiptHeader:"Welcome",
+
+        darkMode:false
+
+    };
+
+
+    saveSettings();
+
     applySettings();
+
     renderProductList();
+
     renderPOSProducts();
+
     renderCart();
+
     renderSales();
+
+    renderCustomers();
+
     updateDashboard();
-    closeModal("dataModal");
-    showToast("All POS data deleted.");
+
+
+    closeModal(
+        "dataModal"
+    );
+
+
+    showToast(
+        "All MY POS data deleted."
+    );
 }
-/* =====================================================
-   HTML SECURITY
-===================================================== */
-function escapeHTML(value){
-    return String(value)
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-}
-/* =====================================================
-   START APPLICATION
-===================================================== */
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
 applySettings();
+
 renderProductList();
+
 renderPOSProducts();
+
 renderCart();
+
 renderSales();
+
+renderCustomers();
+
 updateDashboard();
+
+populateCustomerSelect();
+
 </script>
+
 </body>
 </html>
