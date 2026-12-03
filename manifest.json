@@ -1,0 +1,9 @@
+{
+  "name": "MyPOS Point of Sale",
+  "short_name": "MyPOS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#6558f5",
+  "description": "Offline-friendly point of sale, purchases and stock tracking"
+}
